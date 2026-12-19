@@ -20,7 +20,8 @@ To use picaflor without the example notebooks, install it straight from its repo
 python -m pip install "git+https://github.com/Oxford-eMat-Lab/picaflor.git"
 ```
 
-This installs `picaflor` and `picaflor_s` with NumPy, SciPy and numba (numba compiles the system of the perovskite module
+This installs `picaflor`, `picaflor_s` and the browser interface `picaflor_ui` (command `picaflor-ui`, see
+[The interface](#the-interface)) with NumPy, SciPy and numba (numba compiles the system of the perovskite module
 `picaflor.pvk`; without it that module falls back to a slower assembly with a warning). Run the same command with
 `--upgrade` to update.
 
@@ -36,7 +37,8 @@ python -m pip install -e .
 The command does three things:
 
 - `pip` reads `pyproject.toml`, installs NumPy, SciPy and numba if they are missing, and registers the packages `picaflor`
-  (in `src/picaflor`) and its add-on `picaflor_s` (in `src/picaflor_s`) with the Python you ran.
+  (in `src/picaflor`), its add-on `picaflor_s` (in `src/picaflor_s`) and the interface `picaflor_ui` (in `gui/picaflor_ui`)
+  with the Python you ran, with the command `picaflor-ui`.
 - `-e` means *editable*: Python imports the code directly from this folder, so changes to the source take effect
   the next time you import `picaflor`, without reinstalling.
 - `import picaflor` and `import picaflor_s` then work from any folder, script or notebook that uses the same Python.
@@ -58,6 +60,25 @@ This adds `jupyterlab`, `matplotlib` and `pandas`. An Anaconda base environment 
 
 The tests of the perovskite module's optics also need the `tmm` package (`python -m pip install tmm`); nothing else
 uses it.
+
+## The interface
+
+The package holds a browser interface, `picaflor_ui`: the inputs of a cell in tabs, the solve, and the results as charts
+and tables. The physics runs in Python on this computer; nothing leaves the computer. After either installation above,
+
+```bash
+picaflor-ui
+```
+
+opens it at `http://127.0.0.1:8765/`. `python -m picaflor_ui` does the same; `--port 9000` chooses another port,
+`--no-browser` starts it without opening a browser, and Ctrl+C stops it. From the source folder,
+`python gui/run_gui.py` starts it too. `import picaflor` does not load the interface.
+
+An installed interface keeps its runs and uploaded device files in a folder of the user (`%LOCALAPPDATA%\picaflor interface`
+on Windows, `~/.picaflor_ui` elsewhere, or the folder named by the environment variable `picaflor_ui_HOME`); started from
+the source folder it keeps them in `gui/runs` and `gui/uploads`. The installed package holds no manual: the interface's
+Manual button then says where the manual is, and the interface started from the source folder shows the pages built
+there.
 
 :::{tip}
 Always write `python -m pip` rather than `pip`. It makes sure the package goes into the Python you are going to use,

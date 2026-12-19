@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picaflor</title>
+<link rel="icon" href="logo/favicon.ico">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><img class="brand-mark" src="logo/picaflor_mark_64.png" alt="" width="28" height="28">picaflor</div>
+  <div id="case-name-wrap"><input id="case-name" type="text" spellcheck="false" aria-label="Case name" title="Name of this case"></div>
+  <span id="dim-badge" class="badge" title="Dimensionality chosen by PC3D's rules">–</span>
+  <span id="stale-badge" class="badge warn" hidden title="Inputs were edited after the last run">results out of date</span>
+  <span class="grow"></span>
+  <span id="cost-top" class="cost-top" title="Estimated run time (nothing is solved to make it)"></span>
+  <button class="btn" id="btn-save" title="Save the case as a file (.json)">Save</button>
+  <button class="btn primary" id="btn-run" title="Solve everything switched on in the Problem tab">Run ▶</button>
+  <button class="btn" id="btn-cancel" hidden title="Stop the running job">Cancel</button>
+  <button class="btn" id="btn-theme" aria-pressed="false" title="Switch light and dark theme">Dark</button>
+  <a class="btn" id="btn-manual" href="/manual/" target="_blank" rel="noopener" title="Open the manual in a new tab: the user guide of this page, the Python user guide, the physics, the tutorials and the reference">Manual</a>
+</header>
+
+<nav id="tabs" role="tablist">
+  <button role="tab" data-tab="start" class="active">Start</button>
+  <span class="sep">Define</span>
+  <button role="tab" data-tab="geometry">Geometry</button>
+  <button role="tab" data-tab="bulk">Bulk</button>
+  <button role="tab" data-tab="surfaces">Surfaces</button>
+  <button role="tab" data-tab="optics">Optics</button>
+  <span class="sep">Solve</span>
+  <button role="tab" data-tab="problem">Problem</button>
+  <button role="tab" data-tab="run">Run</button>
+  <span class="sep">Results</span>
+  <button role="tab" data-tab="results">Results</button>
+  <button role="tab" data-tab="sweep">Sweep</button>
+  <button role="tab" data-tab="export">Save</button>
+  <span class="sep">Tools</span>
+  <button role="tab" data-tab="picaflor_s">picaflor-s</button>
+  <button role="tab" data-tab="nk">Coating n,k</button>
+  <span class="sep">Whole cell</span>
+  <button role="tab" data-tab="edge">Edge</button>
+  <button role="tab" data-tab="fullcell">Full cell</button>
+  <button role="tab" data-tab="perovskite">Perovskite</button>
+  <button role="tab" data-tab="tandem">Tandem</button>
+  <span class="sep">Measurements</span>
+  <button role="tab" data-tab="transients">Transients</button>
+  <button role="tab" data-tab="luminescence">Luminescence</button>
+</nav>
+
+<main>
+  <!-- Start -->
+  <section id="tab-start" class="tab active">
+    <div class="wide">
+      <h2>Start</h2>
+      <p class="hint">Pick an example to start from. Every example fills in the same inputs (dimension, columns, rows and region tables)
+        that you edit on the Geometry, Bulk, Surfaces and Optics tabs; the values are illustrative. Replace them with your own.</p>
+      <h3>Examples</h3>
+      <div id="preset-cards" class="cards"></div>
+      <h3>Open</h3>
+      <div id="opened-cards" class="cards"></div>
+      <div class="row">
+        <label class="btn file">Open a PC3D device file (.txt)<input id="file-pc3d" type="file" accept=".txt"></label>
+        <label class="btn file">Open a case (.json)<input id="file-case" type="file" accept=".json,application/json"></label>
+      </div>
+      <h3>Recent runs</h3>
+      <div id="start-history" class="hint">None yet.</div>
+      <h3>About</h3>
+      <p class="hint">The physics runs in Python on this computer; this page only sends your inputs and draws the results.
+        Nothing leaves the computer. After you edit an input the results turn grey ("out of date") until you press Run.
+        Every run is stored in the <code>runs</code> folder next to this program with its inputs.</p>
+    </div>
+  </section>
+
+  <!-- Define tabs share the device panel on the right -->
+  <div id="define" class="split" hidden>
+    <div id="define-left">
+      <section id="tab-geometry" class="tab">
+        <h2>Geometry</h2>
+        <p class="hint">One period of the cell, between mirror planes. The front is the light side. Choose first whether the cell is 2D or 3D.</p>
+        <div id="dim-select" class="fields"></div>
+        <p id="dim-text" class="hint"></p>
+        <div id="geom-fields" class="fields"></div>
+        <div id="geom-columns">
+          <h3>Front surface columns (strips along y, laid side by side along x)</h3><div id="front-columns" class="tablewrap"></div>
+          <h3>Rear surface columns</h3><div id="rear-columns" class="tablewrap"></div>
+        </div>
+        <div id="geom-rows" hidden>
+          <p class="hint">In 3D each surface is a table of 5 × 5 regions. The widths of the five columns (strips along x) are in the rows above the
+            table and the lengths of the five rows (strips along y) are in the columns on its right. A column or row with unit "fit mm" shares what is left.
+            The properties of the 25 regions are set in Surfaces and Optics.</p>
+          <h3>Front surface</h3><div id="front-rows" class="tablewrap"></div>
+          <h3>Rear surface</h3><div id="rear-rows" class="tablewrap"></div>
+        </div>
+      </section>
+      <section id="tab-bulk" class="tab">
+        <h2>Bulk</h2>
+        <p class="hint">The wafer. Lifetimes are Shockley-Read-Hall lifetimes; Auger recombination uses one coefficient. Radiative recombination, mobility and band-gap narrowing models are in the second panel below.</p>
+        <div id="bulk-fields" class="fields"></div>
+        <div id="bulk-temperature" class="subpanel"></div>
+        <div id="bulk-physics" class="subpanel"></div>
+        <div id="bulk-pc3d-models" class="subpanel"></div>
+        <div id="bulk-thermal" class="subpanel"></div>
+        <div id="bulk-tau" class="subpanel"></div>
+        <div id="bulk-defects" class="subpanel"></div>
+      </section>
+      <section id="tab-surfaces" class="tab">
+        <h2>Surfaces and contacts</h2>
+        <p class="hint">Recombination and conduction under each column. J01 and J02 are the saturation currents of the
+          ideality-1 and ideality-2 terms; a sheet resistance below zero is an n-type layer. A contact resistivity of 0 means no metal.</p>
+        <div id="layout-panel" hidden></div>
+        <div class="row" id="free-layout-row"><button class="btn" id="btn-free-layout" title="Replace the columns by a layout of rectangles and circles that you draw">Draw a layout of your own</button>
+          <span class="hint">Rectangles and circles of any size and place on each face, drawn on a plan of the cell and edited in a table.</span></div>
+        <div id="surf-tables">
+          <h3>Front</h3><div id="front-surf" class="tablewrap"></div>
+          <h3>Rear</h3><div id="rear-surf" class="tablewrap"></div>
+        </div>
+        <div id="surf-3d" hidden>
+          <p class="hint">3D: each surface has 5 × 5 regions (rows along y, columns along x). Click a region to set its contact resistivity,
+            sheet resistance, J01, J02 and shunt conductance. The grey text under each grid says what the grid shows.</p>
+          <h3>Front</h3><div id="front-grid" class="gridbox"></div>
+          <h3>Rear</h3><div id="rear-grid" class="gridbox"></div>
+        </div>
+        <div id="surf-models" class="subpanel"></div>
+        <div id="surf-tlaw" class="subpanel"></div>
+      </section>
+      <section id="tab-optics" class="tab">
+        <h2>Optics</h2>
+        <p class="hint">Light on each side and the optical properties of each column. Haze is the share of light scattered
+          diffusely; the internal reflectances apply to light arriving from inside the wafer.</p>
+        <div id="optics-fields" class="fields"></div>
+        <div id="optics-extra" class="subpanel"></div>
+        <div id="optical-model" class="subpanel"></div>
+        <div id="optics-fca" class="subpanel"></div>
+        <div id="optics-tlaw" class="subpanel"></div>
+        <div id="light-shape" class="subpanel"></div>
+        <div id="optics-columns">
+          <h3>Front columns</h3><div id="front-optics" class="tablewrap"></div>
+          <h3>Rear columns</h3><div id="rear-optics" class="tablewrap"></div>
+        </div>
+        <div id="optics-3d" hidden>
+          <p class="hint">3D: each surface has 5 × 5 regions. Click a region to set its transmission, haze and internal reflectances;
+            the arrows in the drawing show the selected region.</p>
+          <h3>Front</h3><div id="front-ogrid" class="gridbox"></div>
+          <h3>Rear</h3><div id="rear-ogrid" class="gridbox"></div>
+        </div>
+        <div id="optics-spectral-note"></div>
+        <p id="optics-layout-note" class="hint" hidden>In a layout case the transmission, haze and internal reflectances are set per region of the layout, and the spectral tables come from the base file.</p>
+        <h3>Spectrum and spectral transmission</h3>
+        <p id="optics-ref" class="hint"></p><p id="optics-source" class="hint"></p>
+        <div id="chart-spectrum" class="chart"></div>
+        <div id="chart-spectral" class="chart"></div>
+      </section>
+      <section id="tab-problem" class="tab">
+        <h2>Problem</h2>
+        <p class="hint">What to solve. Each task is run at the operating point set in Bulk, Surfaces and Optics.</p>
+        <div id="tasks" class="taskcards"></div>
+        <h3>Numerics</h3>
+        <div id="numerics-fields" class="fields"></div>
+        <div id="numerics-adv" class="fields"></div>
+      </section>
+    </div>
+    <aside id="device-panel">
+      <h3>Device</h3>
+      <div id="opt-sel" class="row" hidden>
+        <label data-help="Front column whose optical numbers are drawn as arrows. It is outlined on the drawing.">Front column
+          <select id="opt-col"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option></select></label>
+        <label data-help="Rear column whose optical numbers are drawn as arrows. It is outlined on the drawing.">Rear column
+          <select id="opt-col-rear"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option></select></label></div>
+      <div id="optics-key" class="hint" hidden>Arrow thickness follows the share of the light. Orange: incoming light. Grey: reflected away.
+        Blue: transmitted and direct (specular). Green: transmitted and hazy (diffuse). Red: light from inside returned specularly.
+        Brown: light from inside returned diffusely. Values come from the selected column; front on top, rear below.</div>
+      <div id="xsec" class="xsec"></div>
+      <div id="optics-detail" class="xsec"></div>
+      <label class="check"><input type="checkbox" id="tile"> show periodic tiling (mirror images)</label>
+      <h3 id="iso-title">Cell in three dimensions</h3>
+      <div id="iso-front" class="xsec"></div>
+      <div id="iso-rear" class="xsec"></div>
+      <div id="readouts" class="readouts"></div>
+      <div id="checks"></div>
+      <div id="cost" class="hint"></div>
+    </aside>
+  </div>
+
+  <section id="tab-run" class="tab">
+    <div class="wide">
+      <h2>Run</h2>
+      <div class="row">
+        <button class="btn primary" id="btn-run2">Run ▶</button>
+        <button class="btn" id="btn-cancel2" hidden>Cancel</button>
+        <span id="cost-run2" class="hint cost-line"></span>
+        <label class="check"><input type="checkbox" id="force"> solve again even if this exact case was run before</label>
+      </div>
+      <div id="cost-notes" class="hint"></div>
+      <div id="run-status" class="hint">Nothing running.</div>
+      <ol id="run-steps" class="steps"></ol>
+      <div id="run-error"></div>
+      <div id="run-warnings"></div>
+    </div>
+  </section>
+
+  <section id="tab-results" class="tab">
+    <div class="wide">
+      <h2>Results</h2>
+      <div id="results-empty" class="hint">No results yet. Press Run.</div>
+      <div id="results-body" hidden>
+        <div id="stale-note" class="note warn" hidden>The inputs were edited after this run; the numbers below belong to the earlier inputs.</div>
+        <div id="tiles" class="tiles"></div>
+        <div id="data-bar" class="row">
+          <button class="btn" id="btn-csv" title="Save all plotted data of this page as one CSV file: panel, series, x, y.">Export to CSV</button>
+          <button class="btn" id="btn-import" title="Read a table of measured data (x and y) and draw it in one of the plots, with the residuals of the simulation against it.">Import data</button>
+        </div>
+        <div id="import-box" class="importbox" hidden></div>
+        <div id="compare-bar" class="row"></div>
+        <div id="result-grid" class="grid2"></div>
+        <div id="residual-box" hidden></div>
+        <h3 class="sect" id="fields-title">Fields at the maximum power point</h3>
+        <div id="explorer-box" class="explorer"></div>
+        <h3>History</h3>
+        <p class="hint">Tick two runs to see them side by side.</p>
+        <div id="history" class="tablewrap"></div>
+        <div class="row"><button class="btn" id="cmp-go" disabled title="Show the two ticked runs side by side">Compare the two runs</button><span id="cmp-msg" class="hint"></span></div>
+        <div id="compare" hidden>
+          <h3>Two runs side by side</h3>
+          <div id="cmp-head" class="hint"></div>
+          <div id="cmp-tiles" class="tablewrap"></div>
+          <h4>Inputs that differ</h4>
+          <div id="cmp-inputs" class="tablewrap"></div>
+          <div id="cmp-grid" class="grid2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-sweep" class="tab">
+    <div class="wide">
+      <h2>Sweep</h2>
+      <p class="hint">Vary one input over a range and plot the light I–V results. Each point is a full solve.</p>
+      <div id="sweep-form" class="fields"></div>
+      <div class="row">
+        <button class="btn primary" id="sw-run">Run sweep ▶</button>
+        <button class="btn" id="sw-cancel" hidden>Cancel</button>
+        <span id="sw-cost" class="hint cost-line"></span>
+        <button class="btn" id="sw-csv" disabled>CSV</button>
+        <span id="sw-status" class="hint"></span>
+      </div>
+      <div id="sw-plots" class="grid2"></div>
+      <h2 id="fo-title">Fit and optimise</h2>
+      <p class="hint">Fit chosen inputs of the case to measured data (a light I–V or lifetimes against generation), or find the values of chosen
+        inputs, within bounds, that give the highest efficiency or maximum power. Each evaluation is a full solve of the case.</p>
+      <div id="fo-form" class="fields"></div>
+      <div id="fo-inputs"></div>
+      <div id="fo-data-box"></div>
+      <div class="row">
+        <button class="btn primary" id="fo-run">Run ▶</button>
+        <button class="btn" id="fo-cancel" hidden>Cancel</button>
+        <span id="fo-cost" class="hint cost-line"></span>
+        <span id="fo-status" class="hint"></span>
+      </div>
+      <ol id="fo-steps" class="steps"></ol>
+      <div id="fo-error"></div>
+      <div id="fo-results" hidden>
+        <div id="fo-table" class="tablewrap"></div>
+        <div class="row"><button class="btn" id="fo-use" title="Put the values found into the case">Use these values in the case</button><span id="fo-msg" class="hint"></span></div>
+        <div id="fo-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-export" class="tab">
+    <div class="wide">
+      <h2>Save</h2>
+      <div class="row">
+        <button class="btn primary" id="ex-case">Case (.json)</button>
+        <button class="btn primary" id="ex-python">Python script (.py)</button>
+      </div>
+      <h3 class="group-title">Other formats</h3>
+      <div class="row">
+        <button class="btn" id="ex-pc3d">PC3D device file (.txt)</button>
+        <button class="btn" id="ex-csv">Results (.csv)</button>
+        <button class="btn" id="ex-report" title="Save one HTML file with the inputs, the results, the figures and the warnings of the run shown in the Results tab; it opens in any browser without a network">Report (.html)</button>
+      </div>
+      <p class="hint">The Python script repeats this case with the public picaflor functions, so any result here can be
+        reproduced in a notebook. Its first lines name the base device file.</p>
+      <pre id="script-preview" class="code">Press "Python script" to preview it here.</pre>
+    </div>
+  </section>
+  <section id="tab-picaflor_s" class="tab">
+    <div class="wide">
+      <h2>picaflor-s</h2>
+      <p class="hint">picaflor-s solves one surface region of a cell (texture, diffusion, charge, passivation and coating) in a small box with the
+        full drift-diffusion and Poisson equations. Section 1 runs the three macros that give the surface inputs of picaflor; section 2 solves
+        the box at chosen voltages, in any of its five contact modes, and shows the fields inside it.</p>
+
+      <h3 class="sect" id="s-sec1">1. Overall surface solve</h3>
+      <p class="hint">Pressing Run starts three macros of PC3S on the case below. They run on the box as built from the inputs: a 1D column for a
+        planar surface, a 2D box for grooves and a 3D box for pyramids and inverted pyramids. The resolution sets the number of nodes in depth.</p>
+      <ul class="macros">
+        <li><b>Recombination.</b> Dark solves of the box at a number of voltages (7, evenly from 0.1 to 0.7 V, unless the "Recombination
+          macro" inputs say otherwise), and a weighted fit of the two-diode law
+          J = J01(e<sup>V/Vt</sup> − 1) + J02(e<sup>V/2Vt</sup> − 1) + Gsh·V to the currents. It gives J01, J02 and Gsh.</li>
+        <li><b>Sheet Rho.</b> A lateral solve: a small voltage along the diffused layer gives the current it carries, and so the sheet resistance.</li>
+        <li><b>Spectral.</b> A dark solve at 0.5 V gives the share of the carriers generated at each depth that is collected; with the
+          optics of the coating and the texture this gives the reflected, absorbed and collected shares at each wavelength, and so the
+          spectral transmission into the wafer.</li>
+      </ul>
+      <p class="hint">J01, J02, Gsh and the sheet resistance can be copied into the picaflor case. The values of the examples are illustrative.</p>
+      <div class="row" id="s-example-row"><span class="grey" id="s-examples-label">Examples</span><span id="s-presets" class="row"></span></div>
+      <div id="s-desc" class="hint"></div>
+      <div class="row" id="s-runrow">
+        <button class="btn primary" id="s-run">Run ▶</button>
+        <button class="btn" id="s-cancel" hidden>Cancel</button>
+        <span id="s-cost" class="hint cost-line"></span>
+        <span id="s-numerics" class="numerics"></span>
+      </div>
+      <div class="row" id="s-caserow">
+        <label class="check"><input type="checkbox" id="s-force"> solve again even if this exact case was run before</label>
+        <button class="btn" id="s-save" data-help="Save the inputs below, with the resolution, stop goal and iteration limit, as a picaflor-s case file.">Save case (.json)</button>
+        <label class="btn file" data-help="Open a picaflor-s case file saved here. A picaflor case is opened on the Start tab, not here.">Open case (.json)<input id="s-file" type="file" accept=".json,application/json"></label>
+        <span id="s-status" class="hint"></span>
+      </div>
+      <div id="s-error"></div>
+      <div class="s-layout">
+        <div>
+          <h3>Inputs</h3>
+          <div id="s-form"></div>
+        </div>
+        <aside id="s-side">
+          <h3>Solution domain</h3>
+          <div id="s-iso"></div>
+          <p class="hint">Schematic of the whole feature. The solver treats one quarter, marked by the heavy outline; the other three
+            quarters follow by mirror symmetry. Coating and diffusion thicknesses are not to scale.</p>
+          <h3>Results</h3>
+          <div id="s-results-empty" class="hint">No results yet. Press Run.</div>
+          <div id="s-results" hidden>
+            <div id="s-tiles" class="tiles"></div>
+            <div id="s-warnings"></div>
+            <div id="s-use" class="row"></div>
+            <div id="s-grid" class="grid2"></div>
+            <div id="s-tables"></div>
+          </div>
+        </aside>
+      </div>
+
+      <h3 class="sect" id="s-sec2">2. Single solves and data explorer</h3>
+      <p class="hint">Solves the box at chosen voltages, dark or under one sun, in one of five contact modes, and shows the potential,
+        quasi-Fermi levels, carrier densities, recombination and currents as slices and as profiles against depth under the apex or the
+        trough of the texture. The Run of section 1 does not make these solves: choose the
+        mode, the voltages and the illumination here and press the solve button. The mode starts at the Box boundary of the inputs; each voltage is a full solve.</p>
+      <div id="s-explorer"></div>
+    </div>
+  </section>
+
+  <section id="tab-nk" class="tab">
+    <div class="wide">
+      <h2>Coating n,k</h2>
+      <p class="hint">Refractive index n and extinction coefficient k of the coating materials of picaflor-s, from the five-parameter model
+        the solver uses. A material of your own can be typed in as five numbers or imported from a table of wavelength, n and k, which is then fitted.</p>
+      <div id="nk-root"></div>
+    </div>
+  </section>
+
+  <section id="tab-edge" class="tab">
+    <div class="wide">
+      <h2>Edge</h2>
+      <p class="hint">A cut, sawn or cleaved edge recombines carriers that the unit cell of the other tabs, with mirror planes on both sides,
+        never loses. This tab solves a cross-section of the cell from the cut face inwards, a few unit cells wide, once with the
+        recombining wall and once with a mirror in its place. The difference of the two currents is the edge current I<sub>e</sub>, in
+        A per cm of edge, against voltage and illumination: the edge table. The Full cell tab can use it on the outline of a whole cell.</p>
+      <div id="e-check"></div>
+      <div class="s-layout">
+        <div>
+          <h3>Wall and edge</h3>
+          <div id="e-form" class="fields"></div>
+          <h3>Table</h3>
+          <div id="e-table-form" class="fields"></div>
+          <h3>Edge zone</h3>
+          <p class="hint">The strip between the cut face and the first full unit cell: a frame, an unmetallised margin or a groove, each as its own
+            front and rear columns from the wall inwards, with the units of the Surfaces tab. The edge table then includes the zone; it is the
+            loss against the same area of unit cell.</p>
+          <div id="e-zone"></div>
+          <details id="e-adv"><summary>Advanced</summary><div id="e-adv-form" class="fields"></div></details>
+          <div class="row">
+            <button class="btn primary" id="e-run">Run ▶</button>
+            <button class="btn" id="e-cancel" hidden>Cancel</button>
+            <span id="e-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="e-force"> solve again even if this exact edge was solved before</label>
+            <button class="btn" id="e-script" title="Save a Python script that makes this edge table with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="e-csv" disabled title="Save the edge table as a CSV file: illumination, voltage, edge current">CSV</button>
+          </div>
+          <div id="e-status" class="hint">Nothing running.</div>
+          <ol id="e-steps" class="steps"></ol>
+          <div id="e-error"></div>
+        </div>
+        <aside>
+          <h3>Cross-section</h3>
+          <div id="e-sketch"></div>
+          <p class="hint">Not to scale in depth. The strip is the number of unit cells set under Advanced, laid side by side by mirroring;
+            the wall is on the left, the mirror that closes the strip on the right.</p>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="e-empty" class="hint">No edge table yet. Press Run.</div>
+      <div id="e-results" hidden>
+        <div id="e-stale" class="note warn" hidden>The inputs were edited after this edge table was made; the numbers below belong to the earlier inputs.</div>
+        <div id="e-tiles" class="tiles"></div>
+        <div id="e-warnings"></div>
+        <div id="e-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-transients" class="tab">
+    <div class="wide">
+      <h2>Transients</h2>
+      <p class="hint">The decay of a small step in the light, as measured by photoconductance decay (PCD), transient photovoltage (TPV) or transient photocurrent (TPC). The wafer is the cell of the case taken as the same everywhere along its surface, with the surfaces of its columns (averaged or one chosen), and the response is the linearised response of the wafer to a step down of a small generation on top of the steady state. The decay time of the curves is the effective lifetime of the wafer under the steady light chosen.</p>
+      <div id="t-check"></div>
+      <div class="s-layout">
+        <div>
+          <div id="t-form" class="fields"></div>
+          <details id="t-adv"><summary>Advanced</summary><div id="t-adv-form" class="fields"></div></details>
+          <div class="row">
+            <button class="btn primary" id="t-run">Run ▶</button>
+            <button class="btn" id="t-cancel" hidden>Cancel</button>
+            <span id="t-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="t-force"> solve again even if this exact measurement was solved before</label>
+            <button class="btn" id="t-script" title="Save a Python script that makes these transients with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="t-csv" disabled title="Save the curves as a CSV file: time, average excess carrier density, photoconductance, effective lifetime, voltage and current change">CSV</button>
+          </div>
+          <div id="t-status" class="hint">Nothing running.</div>
+          <ol id="t-steps" class="steps"></ol>
+          <div id="t-error"></div>
+        </div>
+        <aside>
+          <h3>Wafer</h3>
+          <div id="t-sketch"></div>
+          <p class="hint" id="t-sketch-text"></p>
+          <p class="hint">The wafer seen from the side: surfaces on top and below, contacts as full-area layers for TPV and TPC. Not to scale.</p>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="t-empty" class="hint">Nothing yet. Press Run.</div>
+      <div id="t-results" hidden>
+        <div id="t-stale" class="note warn" hidden>The inputs were edited after this result was made; the numbers below belong to the earlier inputs.</div>
+        <div id="t-tiles" class="tiles"></div>
+        <div id="t-warnings"></div>
+        <div id="t-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-luminescence" class="tab">
+    <div class="wide">
+      <h2>Luminescence</h2>
+      <p class="hint">Electroluminescence (EL, the dark cell at a voltage) and photoluminescence (PL, the cell under the light of the case, at open circuit or at a voltage) as seen by a camera: the flux of photons that leave the chosen side in a band of wavelengths, map over the surface of the cell, and its spectrum. The emission comes from the local carrier densities of the solved cell; the spreading of photons along the surface is neglected, so a bright spot is as sharp as the carrier density that makes it.</p>
+      <div id="l-check"></div>
+      <div class="s-layout">
+        <div>
+          <div id="l-form" class="fields"></div>
+          <details id="l-adv"><summary>Advanced</summary><div id="l-adv-form" class="fields"></div></details>
+          <div class="row">
+            <button class="btn primary" id="l-run">Run ▶</button>
+            <button class="btn" id="l-cancel" hidden>Cancel</button>
+            <span id="l-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="l-force"> solve again even if this exact measurement was solved before</label>
+            <button class="btn" id="l-script" title="Save a Python script that makes this image with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="l-csv" disabled title="Save the map and the spectrum as a CSV file">CSV</button>
+          </div>
+          <div id="l-status" class="hint">Nothing running.</div>
+          <ol id="l-steps" class="steps"></ol>
+          <div id="l-error"></div>
+        </div>
+        <aside>
+          <h3>Reading the map</h3>
+          <div id="l-sketch"></div>
+          <p class="hint">A 2D case is a unit cell with its columns along x, so the map is a profile along x. A 3D case gives an image over x and y. Brightness is in photons per cm² and second in the band.</p>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="l-empty" class="hint">Nothing yet. Press Run.</div>
+      <div id="l-results" hidden>
+        <div id="l-stale" class="note warn" hidden>The inputs were edited after this result was made; the numbers below belong to the earlier inputs.</div>
+        <div id="l-tiles" class="tiles"></div>
+        <div id="l-warnings"></div>
+        <div id="l-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-tandem" class="tab">
+    <div class="wide">
+      <h2>Tandem</h2>
+      <div id="td-model" class="fields"></div>
+      <p class="hint" id="td-intro-lumped">A two-terminal tandem: a top cell, described by its optical tables and a two-diode law, over the cell of the case. The top
+        cell absorbs part of the light of the Optics tab and lets the rest through to the case, which is solved under that filtered light; the
+        two cells carry the same current, so the tandem voltage at a current is the sum of the two cell voltages at that current. Light that
+        the top cell emits can be absorbed by the bottom cell (luminescent coupling).</p>
+      <p class="hint" id="td-intro-pvk" hidden>A two-terminal tandem: the perovskite cell of the Perovskite tab over the cell of the case. The perovskite cell is solved
+        with its mobile ions; the case is solved under the light the top cell lets through and enters as its current–voltage curve. The two
+        cells carry the same current through a resistance and an optional diode between them. Besides the stabilised curve (the ions at rest
+        at every voltage) the tandem voltage can be scanned up and down, which shows the hysteresis of the tandem. Edit the perovskite cell
+        and its optical layers on the Perovskite tab.</p>
+      <div id="td-check"></div>
+      <div class="s-layout">
+        <div>
+          <div class="row">
+            <button class="btn" id="td-example" title="Put the illustrative top cell into the form">Example values</button>
+            <span class="hint" id="td-example-note">The example top cell is illustrative: typical orders of magnitude for a wide-band-gap cell (a step absorptance at 1.68 eV), not a measured device.</span>
+          </div>
+          <h3 id="td-form-title">Top cell</h3>
+          <div id="td-form" class="fields"></div>
+          <details id="td-adv"><summary>Advanced</summary><div id="td-adv-form" class="fields"></div></details>
+          <div class="row">
+            <button class="btn primary" id="td-run">Run ▶</button>
+            <button class="btn" id="td-cancel" hidden>Cancel</button>
+            <span id="td-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="td-force"> solve again even if this exact tandem was solved before</label>
+            <button class="btn" id="td-script" title="Save a Python script that makes this tandem with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="td-csv" disabled title="Save the tandem light I–V and the subcell voltages as a CSV file">CSV</button>
+          </div>
+          <div id="td-status" class="hint">Nothing running.</div>
+          <ol id="td-steps" class="steps"></ol>
+          <div id="td-error"></div>
+        </div>
+        <aside>
+          <h3>Stack</h3>
+          <div id="td-sketch"></div>
+          <p class="hint" id="td-side-lumped">The bottom cell is the case of the other tabs. Its series resistance is part of its own curve; the top cell's Rs and
+            Rsh are those given here.</p>
+          <p class="hint" id="td-side-pvk" hidden>The bottom cell is the case of the other tabs, with its series resistance in its own curve. Current that
+            spreads sideways between the cells is not modelled: every part of the top cell feeds the case at the same current density.</p>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="td-empty" class="hint">Nothing yet. Press Run.</div>
+      <div id="td-results" hidden>
+        <div id="td-stale" class="note warn" hidden>The inputs were edited after this result was made; the numbers below belong to the earlier inputs.</div>
+        <div id="td-tiles" class="tiles"></div>
+        <div id="td-match" class="note info"></div>
+        <div id="td-warnings"></div>
+        <div id="td-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-perovskite" class="tab">
+    <div class="wide">
+      <h2>Perovskite</h2>
+      <p class="hint">A perovskite solar cell with mobile ions: an electron transport layer (ETL), the perovskite and a hole transport layer (HTL), in one
+        dimension. One species of ion vacancy moves in the perovskite; it is slow, so the current at a voltage depends on how the voltage was
+        reached. The stabilised curve has the ions at rest at every voltage; the two scans show the hysteresis at a scan rate. This cell is
+        separate from the silicon case of the other tabs; the Tandem tab can put it on top of that case.</p>
+      <div id="pk-check"></div>
+      <div class="s-layout">
+        <div>
+          <h3>Published parameter sets</h3>
+          <div class="row" id="pk-presets"></div>
+          <p class="hint" id="pk-preset-note">Each button fills the form with a parameter set from the literature (its source is in the button's tip and in the manual). Replace the values with your own.</p>
+          <div class="pk-layers">
+            <div><h3>Electron transport layer</h3><div id="pk-etl" class="fields"></div></div>
+            <div><h3>Perovskite</h3><div id="pk-absorber" class="fields"></div></div>
+            <div><h3>Hole transport layer</h3><div id="pk-htl" class="fields"></div></div>
+          </div>
+          <h3>Temperature, interfaces and contacts</h3>
+          <div id="pk-general" class="fields"></div>
+          <h3>Light</h3>
+          <div id="pk-light" class="fields"></div>
+          <div id="pk-optical-box">
+            <h3>Optical layers</h3>
+            <p class="hint" id="pk-optical-used"></p>
+            <div id="pk-optical-host"></div>
+          </div>
+          <h3>Calculation</h3>
+          <div id="pk-calc" class="fields"></div>
+          <h3>Losses and measurements</h3>
+          <div id="pk-measure" class="fields"></div>
+          <h3>Model and solver</h3>
+          <div id="pk-model" class="fields"></div>
+          <div class="row">
+            <button class="btn primary" id="pk-run">Run ▶</button>
+            <button class="btn" id="pk-cancel" hidden>Cancel</button>
+            <span id="pk-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="pk-force"> solve again even if this exact cell was solved before</label>
+            <button class="btn" id="pk-script" title="Save a Python script that makes this cell with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="pk-csv" disabled title="Save the stabilised curve and the scans as a CSV file">CSV</button>
+          </div>
+          <div id="pk-status" class="hint">Nothing running.</div>
+          <ol id="pk-steps" class="steps"></ol>
+          <div id="pk-error"></div>
+        </div>
+        <aside>
+          <h3>Layers</h3>
+          <div id="pk-sketch"></div>
+          <p class="hint">The doping of the ETL is a donor density and that of the HTL an acceptor density. Energies are on one scale for the three
+            layers, so the band offsets at the two interfaces follow from the band edges.</p>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="pk-empty" class="hint">Nothing yet. Press Run.</div>
+      <div id="pk-results" hidden>
+        <div id="pk-stale" class="note warn" hidden>The inputs were edited after this result was made; the numbers below belong to the earlier inputs.</div>
+        <div id="pk-tiles" class="tiles"></div>
+        <div id="pk-balance"></div>
+        <div id="pk-warnings"></div>
+        <div id="pk-grid" class="grid2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-fullcell" class="tab">
+    <div class="wide">
+      <h2>Full cell</h2>
+      <p class="hint">The whole cell as a network: the cell area is divided into patches, each of which draws the current of the unit cell
+        (a table of current density against voltage and illumination, made from the case with its series resistance set to 0), and the
+        metal of the design (fingers, busbars, wires, pads, conducting sheets) joins the patches to the terminals. The result is the light
+        I–V of the whole cell and its power losses by kind of metal, with the edge along the outline if one is chosen.</p>
+      <div class="s-layout">
+        <div>
+          <h3>Design</h3>
+          <div id="f-design-row" class="fields"></div>
+          <p id="f-desc" class="hint"></p>
+          <div id="f-edited" class="note info" hidden>The geometry was edited by hand in the tables under Advanced; the design inputs above no longer
+            apply. Choose a design again to start from it.</div>
+          <div id="f-cuts-note" class="note info" hidden></div>
+          <div id="f-sides-note" class="note info" hidden></div>
+          <div id="f-form" class="fields"></div>
+          <div id="f-design-error"></div>
+          <h3>Edge and light</h3>
+          <div id="f-edge" class="fields"></div>
+          <div id="f-edge-note" class="hint"></div>
+          <div id="f-thermal" class="fields"></div>
+          <div id="f-cut-note" class="note warn" hidden></div>
+          <details id="f-adv"><summary>Advanced</summary>
+            <div id="f-adv-form" class="fields"></div>
+            <h4>Unit-cell table</h4>
+            <div id="f-table-form" class="fields"></div>
+            <h4>Size study</h4>
+            <div id="f-size-form" class="fields"></div>
+            <h4>Geometry tables</h4>
+            <p class="hint">The description the network is built from, in cm, Ω, Ω·cm, Ω/sq and Ω·cm². A line runs along x or along y; its
+              resistance per length is r_lin if given, else ρ/(area) for a wire or ρ/(c·w·height); its contact to the cell is "table" (the unit-cell
+              table holds it), "tlm" or "rho_c" (to a sheet, through ρc) or "none". A feed joins a line end to the terminal; a pad joins one patch.
+              A busbar "on boundary" lies on a column boundary. Editing a value here replaces the design.</p>
+            <div id="f-tables"></div>
+          </details>
+          <div class="row">
+            <button class="btn primary" id="f-run">Run ▶</button>
+            <button class="btn" id="f-cancel" hidden>Cancel</button>
+            <span id="f-cost" class="hint cost-line"></span>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="f-force"> solve again even if this exact cell was solved before</label>
+            <button class="btn" id="f-script" title="Save a Python script that solves this cell with the public picaflor functions">Python script (.py)</button>
+            <button class="btn" id="f-csv" disabled title="Save the light I–V, the losses and the size study as one CSV file">CSV</button>
+          </div>
+          <div id="f-status" class="hint">Nothing running.</div>
+          <ol id="f-steps" class="steps"></ol>
+          <div id="f-error"></div>
+        </div>
+        <aside>
+          <h3>Top view</h3>
+          <div id="f-draw"></div>
+          <div id="f-summary" class="hint"></div>
+        </aside>
+      </div>
+      <h3>Results</h3>
+      <div id="f-empty" class="hint">No results yet. Press Run.</div>
+      <div id="f-results" hidden>
+        <div id="f-stale" class="note warn" hidden>The inputs were edited after this result; the numbers below belong to the earlier inputs.</div>
+        <div id="f-tiles" class="tiles"></div>
+        <div id="f-warnings"></div>
+        <div id="f-grid" class="grid2"></div>
+        <div id="f-loss-table" class="tablewrap"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="status"><span id="status-text">Starting…</span></footer>
+<div id="tip" hidden></div>
+<script src="charts.js"></script>
+<script src="iso.js"></script>
+<script src="explore.js"></script>
+<script src="app.js"></script>
+<script src="dim3d.js"></script>
+<script src="features.js"></script>
+<script src="results.js"></script>
+<script src="data.js"></script>
+<script src="fitpanel.js"></script>
+<script src="picaflor_s.js"></script>
+<script src="nk.js"></script>
+<script src="wholecell.js"></script>
+<script src="measure.js"></script>
+<script src="perovskite.js"></script>
+<script src="tandem.js"></script>
+<script src="layout_editor.js"></script>
+<script src="fitopt.js"></script>
+<script src="thermal.js"></script>
+<script src="extras.js"></script>
+<script src="cost.js"></script>
+</body>
+</html>

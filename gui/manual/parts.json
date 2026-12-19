@@ -1,0 +1,35 @@
+{
+  "root": "/manual/",
+  "engine_root": "/manual/engine/",
+  "parts": [
+    {"id": "ui", "number": 1, "title": "User guide – UI", "url": "/manual/ui/"},
+    {"id": "api", "number": 2, "title": "User guide – API", "url": "/manual/part_api.html",
+     "intro": "How to build, solve and analyse devices with the Python functions of picaflor, picaflor-s and the perovskite module: installation, the quick start, the user guides and the description of every function and class."},
+    {"id": "physics", "number": 3, "title": "Physics guide", "url": "/manual/part_physics.html",
+     "intro": "The equations and the models behind the solvers, in three parts: picaflor (the wafer, the surfaces and the contacts), picaflor-s (the textured surface region) and the perovskite module (cells with mobile ions)."},
+    {"id": "tutorials", "number": 4, "title": "API tutorials", "url": "/manual/part_tutorials.html",
+     "intro": "Worked examples with the saved outputs: complete simulations of the example cells, built step by step with the Python functions."},
+    {"id": "reference", "number": 5, "title": "Reference", "url": "/manual/part_reference.html",
+     "intro": "Look-up tables of every input, output and constant, the glossary, the limits and the validation of the programs, and the comparisons with other simulators."}
+  ],
+  "rules": [
+    {"part": "api", "section": "Start", "globs": ["index", "installation", "quickstart"]},
+    {"part": "api", "section": "picaflor user guide", "globs": ["user_guide/**"], "exclude": ["user_guide/quokka3"]},
+    {"part": "api", "section": "picaflor functions and classes", "globs": ["api/**"]},
+    {"part": "api", "section": "picaflor-s user guide", "globs": ["picaflor_s/index", "picaflor_s/quickstart", "picaflor_s/user_guide/**"]},
+    {"part": "api", "section": "picaflor-s functions and classes", "globs": ["picaflor_s/api/**"]},
+    {"part": "api", "section": "Perovskite module user guide", "globs": ["perovskite/index", "perovskite/quickstart", "perovskite/user_guide/**"]},
+    {"part": "api", "section": "Perovskite module functions and classes", "globs": ["perovskite/api/**"]},
+    {"part": "api", "section": "Source code", "globs": ["_modules/**"], "built_only": true},
+    {"part": "physics", "section": "picaflor", "globs": ["modelling/**"]},
+    {"part": "physics", "section": "picaflor-s", "globs": ["picaflor_s/modelling/**"]},
+    {"part": "physics", "section": "Perovskite module", "globs": ["perovskite/modelling/**"]},
+    {"part": "tutorials", "section": "Notebooks", "globs": ["tutorials/**"]},
+    {"part": "reference", "section": "picaflor reference", "globs": ["reference/**"]},
+    {"part": "reference", "section": "picaflor-s reference", "globs": ["picaflor_s/reference/**"]},
+    {"part": "reference", "section": "Perovskite module reference", "globs": ["perovskite/reference/**"]},
+    {"part": "reference", "section": "Limits, validation and questions", "globs": ["limits", "validation", "faq", "picaflor_s/limits", "picaflor_s/validation", "perovskite/limits", "perovskite/validation"]},
+    {"part": "reference", "section": "Comparisons and background", "globs": ["comparison", "user_guide/quokka3", "capabilities", "references", "changelog", "license"]},
+    {"part": "reference", "section": "Indexes", "globs": ["genindex", "py-modindex", "search"], "built_only": true}
+  ]
+}

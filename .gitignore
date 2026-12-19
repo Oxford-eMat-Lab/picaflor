@@ -39,5 +39,12 @@ docs/_build_before_logo/
 docs/tutorials/*.ipynb
 
 # local interface, kept offline until tested
-/gui/
+/gui/*
+!/gui/picaflor_ui/
+!/gui/presets/
+!/gui/README.md
+!/gui/run_gui.py
+!/gui/manual/
+/gui/manual/*
+!/gui/manual/parts.json
 

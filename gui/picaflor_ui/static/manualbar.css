@@ -1,0 +1,15 @@
+/* The bar above every page of the manual (injected by the server; the pages themselves are not changed). */
+:root { --pmb-h: 40px; }
+#picaflor-manual-bar { position: fixed; top: 0; left: 0; right: 0; height: var(--pmb-h); z-index: 2000; box-sizing: border-box;
+  display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #1f2d3d; color: #fff;
+  font: 14px/1 Arial, Helvetica, sans-serif; white-space: nowrap; overflow-x: auto; border-bottom: 1px solid #0f1822; }
+#picaflor-manual-bar a { color: #dfe8f1; text-decoration: none; padding: 6px 8px; border-radius: 3px; }
+#picaflor-manual-bar a:hover, #picaflor-manual-bar a:focus { background: #34495e; color: #fff; }
+#picaflor-manual-bar a[aria-current="page"] { background: #2980b9; color: #fff; font-weight: bold; }
+#picaflor-manual-bar .pmb-home { font-weight: bold; color: #fff; }
+#picaflor-manual-bar .pmb-parts { display: flex; gap: 4px; margin-left: 8px; }
+body { padding-top: var(--pmb-h) !important; }
+/* the Read the Docs theme fixes its side menu to the top of the window: move it below the bar */
+.wy-nav-side { top: var(--pmb-h) !important; height: calc(100% - var(--pmb-h)) !important; }
+.wy-nav-top { position: sticky; top: var(--pmb-h); }
+@media print { #picaflor-manual-bar { display: none; } body { padding-top: 0 !important; } }

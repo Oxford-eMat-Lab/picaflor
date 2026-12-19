@@ -1,0 +1,490 @@
+{
+ "provenance": {
+  "made": "Gate G12 (v0.12), 10-11 Nov 2026",
+  "machine": "Linux cloud workspace, 2 cores (x86_64), Python 3.13.18; one worker, OPENBLAS_NUM_THREADS=1",
+  "benchmarks": "benchmarks/*.py with their output (*.json); the rows of the picaflor fit are bench_picaflor_modern.json and bench_picaflor_modern_large.json (all four I-V analyses and EQE through jobs.run_case, Modern silicon), the init times are bench_picaflor_legacy_parts.json, physics and fields bench_physics.json, picaflor-s bench_picaflor_s_train.json",
+  "holdout": "picaflor: the cells ['TOPCon 2D.txt', 'shj'] and the grids {'ibc3d': (24,)} were never in the fit; the point counts 12 and 48 (bench_picaflor_holdout_points.json) and the presets of bench_physics.json are checked against the model. picaflor-s: every preset except the emitter, the resolutions 25, 35 and 45, 5 and 10 fit points (bench_picaflor_s_holdout.json).",
+  "physics_note": "The benchmark ran with the Modern silicon set; the stored per-solve constants are for PC3D v1.7 and the physics factors scale them (Modern silicon: 4.39).",
+  "criteria": "Entry 23 of GATE_LOG.md (G12-1)",
+  "excluded_from_fit": [
+   "PERC 2D.txt res 64 n=30 pseudo_iv: 76 s against 12 s for the median of the others",
+   "ibc3d res 32 n=6 dark_iv: 185 s against 16 s for the median of the others",
+   "ibc3d res 32 n=18 dark_iv: 213 s against 42 s for the median of the others"
+  ]
+ },
+ "picaflor": {
+  "physics": {
+   "radiative": {
+    "altermatt2005": 0.0,
+    "blow_constant": 0.0
+   },
+   "intrinsic": {
+    "niewelt2022": 0.0
+   },
+   "mobility": {
+    "klaassen1992": 3.000539766409659
+   },
+   "bgn": {
+    "schenk1998": 0.39070932965766847
+   },
+   "ni_model": {
+    "couderc2014": 0.0
+   }
+  },
+  "tasks": {
+   "light_iv": {
+    "2D": {
+     "f": 0.0289928700879922,
+     "k": 3.0,
+     "s0": 0.03258422499048666,
+     "a": 1.2417522766982468e-05
+    },
+    "3D": {
+     "f": 0.042135385913408104,
+     "k": 3.0,
+     "s0": 0.060201659310835126,
+     "a": 1.899401053532353e-05
+    }
+   },
+   "dark_iv": {
+    "2D": {
+     "f": 1.2353428180129596e-16,
+     "k": 0.0,
+     "s0": 0.032821525477945784,
+     "a": 2.118331167991869e-05
+    },
+    "3D": {
+     "f": 0.046483977482595785,
+     "k": 0.0,
+     "s0": 0.06276302050956177,
+     "a": 1.2188743608482828e-05
+    }
+   },
+   "pseudo_iv": {
+    "2D": {
+     "f": 3.9994040949629217e-13,
+     "k": 0.0,
+     "s0": 0.035326514347503425,
+     "a": 1.6390237604766294e-05
+    },
+    "3D": {
+     "f": 0.13073014922594103,
+     "k": 0.0,
+     "s0": 0.060881710791548256,
+     "a": 1.5011865701624428e-05
+    }
+   },
+   "suns_voc": {
+    "2D": {
+     "f": 2.376922002014608e-20,
+     "k": 0.0,
+     "s0": 0.029539531421438905,
+     "a": 1.1769714348855866e-05
+    },
+    "3D": {
+     "f": 0.005231876779947971,
+     "k": 0.0,
+     "s0": 0.0654880221676617,
+     "a": 1.453547829152904e-05
+    }
+   }
+  },
+  "range": {
+   "2D": [
+    256.0,
+    6400.0
+   ],
+   "3D": [
+    512.0,
+    32768.0
+   ]
+  },
+  "eqe_fast": {
+   "2D": {
+    "f": 1.0244670256663678e-22,
+    "a": 0.005139780055212488,
+    "p": 0.32347884748977723
+   },
+   "3D": {
+    "f": 0.2698957696126051,
+    "a": 3.1599815583002656e-06,
+    "p": 1.140995409766151
+   }
+  },
+  "eqe_accurate": {
+   "2D": {
+    "f": 0.0,
+    "a": 0.004686927118496699,
+    "p": 0.367531581644224
+   },
+   "3D": {
+    "f": 0.0,
+    "a": 0.005994842460811474,
+    "p": 0.42405789024246554
+   }
+  },
+  "init": {
+   "2D": {
+    "f": 0.0,
+    "a": 0.004023420145564202,
+    "p": 0.34909357117752343
+   },
+   "3D": {
+    "f": 0.0,
+    "a": 0.0004648841412147776,
+    "p": 0.5510687801754334
+   }
+  },
+  "fields": {
+   "2D": {
+    "f": 0.0,
+    "a": 0.005797653650134103,
+    "p": 0.510202215727523
+   },
+   "3D": {
+    "f": 0.0,
+    "a": 0.22738707950173054,
+    "p": 0.10321791705491058
+   }
+  }
+ },
+ "calibration": {
+  "min_runs": 2,
+  "last": 5,
+  "clip": [
+   0.25,
+   4.0
+  ]
+ },
+ "picaflor_s": {
+  "run": {
+   "1D": {
+    "f": 0.14633192147925628,
+    "a": 1.6432050475077024e-08,
+    "p": 1.756665606469194e-11,
+    "e": 0.05,
+    "share_recombination": 0.9,
+    "share_sheet_rho": 0.07
+   },
+   "2D": {
+    "f": 0.07594471432519909,
+    "a": 8.910314703337201e-05,
+    "p": 1.0892782752295935,
+    "e": 0.11582601155541233,
+    "share_recombination": 0.8791351114805765,
+    "share_sheet_rho": 0.10692471325644835
+   },
+   "3D": {
+    "f": 0.1546073534039927,
+    "a": 2.052580206043615e-06,
+    "p": 1.5507030077798594,
+    "e": 0.051703260615320934,
+    "share_recombination": 0.8853768672949379,
+    "share_sheet_rho": 0.10614009238809946
+   }
+  },
+  "explore": {
+   "1D": {
+    "f": 0.0,
+    "a": 0.002355461779753142,
+    "p": 0.43736719421470177,
+    "light": 4.739296879919653
+   },
+   "2D": {
+    "f": 0.0,
+    "a": 7.627068710486091e-06,
+    "p": 1.358194170976233,
+    "light": 3.4667784310464604
+   },
+   "3D": {
+    "f": 0.0,
+    "a": 3.088706569217277e-06,
+    "p": 1.5115343182733672,
+    "light": 5.635609043950157
+   }
+  },
+  "mode_ratio": {
+   "1D": {
+    "Bipolar": 0.9999999999986704,
+    "Floating": 0.9795983002630636,
+    "Open": 0.7497434938570808,
+    "FlatBand": 0.5254962028858059,
+    "Lateral": 2.317878766582675
+   },
+   "2D": {
+    "Bipolar": 0.9999999995008229,
+    "Floating": 1.0030300479872558,
+    "Open": 0.7593110035194686,
+    "FlatBand": 0.642697857087696,
+    "Lateral": 0.4476409673355938
+   },
+   "3D": {
+    "Bipolar": 1.0908328082287146,
+    "Floating": 1.1130716963461966,
+    "Open": 0.7464613453327497,
+    "FlatBand": 0.6788870223259599,
+    "Lateral": 0.20781543681377462
+   }
+  },
+  "range": {
+   "1D": [
+    44.0,
+    324.0
+   ],
+   "2D": [
+    154.0,
+    7938.0
+   ],
+   "3D": [
+    539.0,
+    83509.0
+   ]
+  },
+  "light": {
+   "1D": {
+    "v": [
+     0.1,
+     0.3,
+     0.5,
+     0.7,
+     0.8
+    ],
+    "extra": [
+     0.21216463433669874,
+     2.622971811619113,
+     1.1040878496778426,
+     0.6789236339392368,
+     0.6036146739617902
+    ]
+   },
+   "2D": {
+    "v": [
+     0.1,
+     0.3,
+     0.5,
+     0.7,
+     0.8
+    ],
+    "extra": [
+     2.513349397899216,
+     1.556420373941335,
+     0.6830905303122388,
+     0.21841924880264374,
+     0.2530422971765194
+    ]
+   },
+   "3D": {
+    "v": [
+     0.1,
+     0.3,
+     0.5,
+     0.7,
+     0.8
+    ],
+    "extra": [
+     4.9007727936467855,
+     3.473909265476477,
+     0.386420823491361,
+     0.06037891469001,
+     0.06752554485670914
+    ]
+   }
+  },
+  "statistics": {
+   "1D": {
+    "fd_full": 3.94,
+    "fd_incomplete": 2.9,
+    "schenk_boltzmann": 26.4,
+    "schenk_fd": 87.62,
+    "schenk_fd_incomplete": 58.78
+   },
+   "2D": {
+    "fd_full": 4.69,
+    "fd_incomplete": 2.19,
+    "schenk_boltzmann": 30.09,
+    "schenk_fd": 97.94,
+    "schenk_fd_incomplete": 41.84
+   },
+   "3D": {
+    "fd_full": 5.21,
+    "fd_incomplete": 2.0,
+    "schenk_boltzmann": 26.92,
+    "schenk_fd": 101.83,
+    "schenk_fd_incomplete": 41.03
+   }
+  },
+  "schenk_provenance": {
+   "benchmark": "bench_picaflor_s_cost_sizes.py",
+   "made": "13 Nov 2026",
+   "boxes": {
+    "1D": "planar, resolutions 20, 40, 80 (2 x 2 x 21 ; 2 x 2 x 41 ; 2 x 2 x 81 nodes)",
+    "2D": "grooves, resolutions 15, 30, 45 (10 x 2 x 16 ; 19 x 2 x 31 ; 28 x 2 x 46 nodes)",
+    "3D": "pyramids, resolutions 12, 16, 20 (8 x 8 x 13 ; 11 x 11 x 17 ; 13 x 13 x 21 nodes)"
+   },
+   "repeats": {
+    "1D": 3,
+    "2D": 3,
+    "3D": 3
+   },
+   "machine": "2 cores (x86_64), Python 3.13.18; one worker, OPENBLAS_NUM_THREADS=1",
+   "summary": "bench_picaflor_s_cost_sizes_summary.json (output per dimension: bench_picaflor_s_cost_sizes_1D.json, _2D.json, _3D.json; note OM16_cost_estimates.md)",
+   "note": "Gate G21 (v0.21): the five factors of the statistics (Fermi-Dirac full and incomplete, Schenk with Boltzmann, with Fermi-Dirac, with Fermi-Dirac and incomplete ionisation) are the mean of the two larger boxes of the three boxes per dimension, each a median of 3 runs over the median of the base setting (Boltzmann statistics, full ionisation, PC3S's narrowing, PC1D mobility) at the same box; all 72 runs converged. They replace the factors of Gate G12 (fd_full, fd_incomplete) and Gate G18 (the three Schenk factors), which came from one box each."
+  },
+  "mobility": {
+   "1D": {
+    "klaassen": 1.46,
+    "klaassen_schenk": 1.22
+   },
+   "2D": {
+    "klaassen": 1.66,
+    "klaassen_schenk": 1.4
+   },
+   "3D": {
+    "klaassen": 1.66,
+    "klaassen_schenk": 1.38
+   }
+  },
+  "mobility_provenance": {
+   "benchmark": "bench_picaflor_s_cost_sizes.py",
+   "made": "13 Nov 2026",
+   "boxes": {
+    "1D": "planar, resolutions 20, 40, 80 (2 x 2 x 21 ; 2 x 2 x 41 ; 2 x 2 x 81 nodes)",
+    "2D": "grooves, resolutions 15, 30, 45 (10 x 2 x 16 ; 19 x 2 x 31 ; 28 x 2 x 46 nodes)",
+    "3D": "pyramids, resolutions 12, 16, 20 (8 x 8 x 13 ; 11 x 11 x 17 ; 13 x 13 x 21 nodes)"
+   },
+   "repeats": 3,
+   "machine": "2 cores (x86_64), Python 3.13.18; one worker, OPENBLAS_NUM_THREADS=1",
+   "summary": "bench_picaflor_s_cost_sizes_summary.json",
+   "note": "Gate G21 (v0.21): 'klaassen' is the mean of the two larger boxes of Klaassen's mobility over PC1D's mobility with Boltzmann statistics, full ionisation and PC3S's narrowing; 'klaassen_schenk' the same with Fermi-Dirac statistics, incomplete ionisation and Schenk narrowing in both runs. They replace the factors of Gate G19, which came from one box each. The Klaassen factor is the noisiest (the range over the boxes is 1.16 to 1.82); treat it as 1.3 to 1.8."
+  }
+ },
+ "wholecell": {
+  "edge_point": {
+   "a": 2.2352838127773647e-05,
+   "p": 1.2467886419561338,
+   "cells_per_period_level0": 648
+  },
+  "network": {
+   "f": 0.15,
+   "a": 0.00012310666993096113,
+   "p": 1.10593985037709,
+   "nodes_per_patch": 1.06,
+   "no_curve_share": 0.6
+  },
+  "provenance": {
+   "benchmarks": [
+    "bench_fullcell_cost.py",
+    "bench_fullcell_network_gui.py",
+    "bench_g36_edge.py",
+    "bench_g42_edge3d.py"
+   ],
+   "made": "Gate G22 (v0.22), 14 Nov 2026, on the workspace of Claude (one thread)",
+   "edge": "Seconds per point of the edge table (one voltage and one illumination level: the cell with the wall and the cell with the mirror) on the PERC 2D and TOPCon 2D examples with the PC3D models, 1, 2 and 4 unit cells, mesh levels 0 to 2, fitted as a * cells**p; cells = 648 * unit cells * 4**level. Measured over fitted: 0.77 to 1.37.",
+   "network": "Seconds of the Full cell tab's network stage (light I-V, a 25-point I-V curve and the losses) for the H-pattern design on PERC 2D, square cells of 2 to 16 cm, fitted as f + a * nodes**p with f = 0.15 s. Measured over fitted: 0.85 to 1.17. A solve without the curve (the cell without its edge, the size study) is counted as 0.6 of it.",
+   "unit_table": "The unit-cell table is counted as the Light I-V task of the picaflor model with one point per voltage and illumination level.",
+   "edge3d": "Seconds per point of the 3D edge table (one voltage node and one illumination level: the 3D strip with the wall and with the mirror) on the PERC example made 3D with point rear contacts (PC3D models), 1, 2 and 4 unit cells at level 0, fitted as a * periods**p, times level_factor**level_3d (from one point set at level 1, 1 unit cell; level 2 is an extrapolation) and times defect_factor when the case has bulk defects (the geometric mean of a line defect at 1 and 4 unit cells). The points are the strip's own voltage nodes (0.025 V apart) times the illumination levels. Measured again in Gate G42 (v0.32), 25 Nov 2026, on the strip as it stands after the y mesh of rows with a point contact (3 cells) of 22 Nov 2026: bench_g42_edge3d.py, Claude's workspace, one thread, with a second process running part of the time. The check row (newer models, edge zone and damaged strip, 4 unit cells, 0 to 0.65 V) is within the band; Gate G36's fit (a 0.19, level_factor 41) was made on the strip before that change.",
+   "edge_g36": "The 2D model above was checked in Gate G36 on the newer silicon models and on an edge zone (bench_g36_edge.py): estimate over measured 0.93 to 1.37; no factor added."
+  },
+  "edge3d_point": {
+   "a": 0.4545006450610978,
+   "p": 1.0134487313458471,
+   "level_factor": 52.94703576309567,
+   "defect_factor": 1.2036580529514262
+  }
+ },
+ "measurements": {
+  "lambertian": {"seconds": 0.19, "provenance": "Gate G55, 13 Dec 2026, workspace, one thread, second run: analysis.lambertian_reference of the five examples 0.135 to 0.194 s (median 0.185); two optics of the device, no solve"},
+  "provenance": {
+   "benchmark": "benchmarks/bench_g27_g28.py (results in bench_g27_g28.json)",
+   "made": "Gate G27/G28 (v0.23), 14 Nov 2026, on the workspace of Claude (one thread)",
+   "transient": "Seconds of a transient job on the PERC 2D and TOPCon 2D examples (modern physics): 0.11 to 0.29 s for 50 to 4000 steps, the steps adding 2e-5 s each; the larger of the two is used.",
+   "lumin": "Seconds of an image job on PERC 2D, IBC 2D and IBC 3D: solve 0.2 to 0.6 s, each wavelength adding 1e-3 s (2D) and 3.6e-3 s (3D) at 400 and 2000 harmonic products.",
+   "qss_tempco": "benchmarks/bench_g29.py (bench_g29.json): a QSS point (a new simulation and an open-circuit solve) takes 0.24 to 0.31 s on PERC and TOPCon 2D and 0.55 s on IBC 3D at 1e16 to 1e20 cm-3 s-1; the two light I-V curves of the temperature coefficients take 4.1 s (2D) and 11.6 s (3D). A generation at 1e21 that does not converge costs minutes on TOPCon and IBC 3D, which is why the default top is 1e20."
+  },
+  "transient": {
+   "f": 0.29,
+   "per_step": 2e-05
+  },
+  "lumin": {
+   "solve_el": {
+    "2D": 0.33,
+    "3D": 0.63
+   },
+   "solve_pl": {
+    "2D": 0.28,
+    "3D": 0.56
+   },
+   "per_point": {
+    "2D": 0.0011,
+    "3D": 0.0036
+   }
+  },
+  "qss": {
+   "per_point": {
+    "2D": 0.27,
+    "3D": 0.55
+   }
+  },
+  "tempco": {
+   "seconds": {
+    "2D": 4.0,
+    "3D": 11.4
+   }
+  },
+  "features": {
+   "provenance": "benchmarks/bench_g30_g34.py (results in bench_g30_g34.json), Gates G30 to G34 (v0.24), 15 Nov 2026, on the workspace of Claude (one thread, two runs per row, the shorter kept): Light I-V of 8 points and the preparation of the device on the PERC 2D and IBC 3D examples without and with each setting. At the same number of harmonics the solve takes 0.86 to 1.07 times as long with the bulk lifetime table, Text-Z optics, a generation profile, a spot or a line of light (the spread between the two repeats of the plain case is of the same size), so no factor is applied (factor 1 below). The generation of Text-Z (400 depth points) takes 2 ms. A bulk defect does not make a solve slower; it makes the grid finer, which the number of harmonics already carries: the IBC 3D example goes from 2000 to 4000 (line) and 8000 (point) harmonics, and the estimate from that number is 0.86 to 0.90 of the time measured. The estimate is within the factor 1.5 of the measured time at every row of the benchmark.",
+   "factor": {
+    "table": 1.0,
+    "textz": 1.0,
+    "profile": 1.0,
+    "shape": 1.0,
+    "defects": 1.0
+   },
+   "textz_seconds": {
+    "2D": 0.002,
+    "3D": 0.002
+   }
+  },
+  "perovskite": {
+   "stabilised": 0.27,
+   "scans": 0.75,
+   "fermi_dirac": 3.4,
+   "optical_stack": 0.1,
+   "tandem_curve": 1.5,
+   "tandem_scans": 2.0,
+   "tandem_step": 0.38,
+   "second_species": 1.6,
+   "series_stabilised": 1.26,
+   "series_scans": 2.14,
+   "eqe_per_wavelength": 0.0042,
+   "losses": 0.061,
+   "frozen": 0.81,
+   "step": 0.61,
+   "photovoltage": 3.0,
+   "pulse": 0.28,
+   "impedance_per_frequency": 0.0031,
+   "reduced_stabilised": 1.13,
+   "reduced_scans": 2.72,
+   "emission": 0.58,
+   "diffuse_per_wavelength": 0.0033,
+   "provenance_g55": "Gate G55, 13 Dec 2026, workspace, one thread, second run, the three published sets: the emission shares 0.567 to 0.65 s (median 0.58); the reflectance for diffuse light 2.9 to 4.3 ms per wavelength (median 3.3), 50 wavelengths at a 20 nm step; the voltage step of the tandem (TiO2 set on the PERC example, 0 to 1.5 V, 41 times from 1 us to 100 s) 0.38 s, measured once",
+   "provenance_g53": "Gate G53, 13 Dec 2026, workspace, one thread, second run of each, the three published sets with the default inputs of each measurement (illustrative values of the page): losses 0.05 to 0.11 s (median 0.061); the preconditioned curve with frozen ions 0.62 to 0.92 s (0.81); the voltage step 0.51 to 0.79 s (0.61); the photovoltage 2.9 to 3.6 s (3.0); the light pulse 0.27 to 0.39 s (0.28); the impedance at 33 frequencies 0.099 to 0.121 s (0.0031 s per frequency); the reduced model, stabilised curve 1.00 to 1.17 s (1.13), its two scans 2.65 to 4.78 s more (2.72); each time of a measurement changes with its times and voltages",
+   "provenance_g52": "Gate G52, 12 Dec 2026, workspace, one thread, second run of each, the three published sets with the optical stack: the terminal curve behind 3 ohm cm2 adds 1.03 to 1.28 s (median 1.26), its two scans 1.81 to 2.50 s more (median 2.14); the quantum efficiency 3.5 to 5.4 ms per wavelength (median 4.2). second_species: the factor measured by the perovskite chat at its gate P10 (two species take about 1.6 times the time of one; gui/GATE_LOG_perovskite.md entry 2)",
+   "provenance": "Gates GP1 and GP2, 5 Dec 2026, workspace, one thread, second run of each (the compiled assembly cached): the three published sets on the Perovskite tab, stabilised curve 0.25 to 0.27 s, with the two scans 0.88 to 1.05 s; with Fermi-Dirac statistics 0.81 to 1.01 s and 3.0 to 4.1 s (factor 3.4, median of six); the tandem on the PERC example: figures and the drawn curve 1.1 to 1.6 s, the two scans 1.6 to 2.4 s; the case's sweep as the lumped tandem's"
+  },
+  "tandem": {
+   "points": 75,
+   "factor": 1.165,
+   "provenance": "Gate G39 (v0.29): bench_g39_tandem.py, 4 cases (PERC, TOPCon; coupling on and off; J01 and Jsc given), median of measured / estimate with factor 1 = 1.165 (ratios 1.02 to 1.19); workspace, one BLAS thread"
+  },
+  "temperature": {
+   "provenance": "benchmarks/bench_g46_temperature.py (results in bench_g46_temperature.json), 3 Dec 2026, one thread: one point of the temperature sweep on the PERC and TOPCon examples (1.91 and 1.72 s) and on IBC 3D (4.82 s); the same with the temperature-dependent models (1.91 and 1.71 s, factor 1.0); the light I–V that follows the carrier densities against the plain one with free-carrier absorption (6.65 against 2.04 s on PERC, 6.56 against 1.83 s on TOPCon)",
+   "sweep_point": {
+    "2D": 1.8,
+    "3D": 4.8
+   },
+   "models_factor": 1.0,
+   "follow_factor": 3.4
+  }
+ }
+}

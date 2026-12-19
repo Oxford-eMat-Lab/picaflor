@@ -28,12 +28,18 @@ quokka3 = ["h5py"]
 dev = ["pytest"]
 docs = ["sphinx>=7.2", "sphinx-rtd-theme>=3.0", "myst-nb>=1.1", "sphinx-copybutton>=0.5"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.scripts]
+picaflor-ui = "picaflor_ui.__main__:main"
+
+# The packages and their folders are given in setup.py: the engine and the add-on under src/, the interface in
+# gui/picaflor_ui; its build step adds the interface's presets and the manual's parts file to the built package.
+[tool.setuptools]
+include-package-data = false
 
 [tool.setuptools.package-data]
 "picaflor._vendor" = ["VENDORED.md"]
 "picaflor._vendor.pyfive" = ["LICENSE.txt"]
+"picaflor_ui" = ["static/*", "static/**/*", "cost_model.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

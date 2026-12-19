@@ -1,0 +1,23 @@
+# Source distribution of picaflor: what the wheel is built from, and nothing of the development material.
+include LICENSE README.md CHANGELOG.md pyproject.toml setup.py
+include gui/README.md
+include gui/presets/*.txt
+include gui/manual/parts.json
+recursive-include gui/picaflor_ui/static *
+include gui/picaflor_ui/cost_model.json
+prune tests
+prune tools
+prune archive
+prune extensions
+prune docs
+prune examples
+prune build
+prune gui/tests
+prune gui/tools
+prune gui/runs
+prune gui/uploads
+prune gui/benchmarks
+prune gui/packaging
+prune gui/manual/source
+prune gui/manual/_build
+global-exclude __pycache__ *.py[cod] *.nbi *.nbc

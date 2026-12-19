@@ -148,8 +148,22 @@ the folder take effect immediately. The example notebooks also need Jupyter, mat
 
 Other extras: `quokka3` (h5py, for Quokka3's .h5 results), `dev` (pytest, for the local test suite), `docs` (the manual's build tools).
 
-The package is installed and imported as `picaflor` (`import picaflor as pf`). The surface add-on, `picaflor-s`, is
-imported as `picaflor_s`; the interface is `picaflor-ui` (import `picaflor_ui`).
+The package is installed and imported as `picaflor` (`import picaflor as pf`). The same package holds the surface add-on,
+`picaflor-s` (imported as `picaflor_s`), and the browser interface (imported as `picaflor_ui`, started with the command
+`picaflor-ui`).
+
+## Interface
+
+picaflor comes with an interface that runs in the browser: the inputs of a cell in tabs, the solve, and the results as
+charts and tables. The physics runs in Python on this computer, and nothing leaves the computer. After the installation:
+
+    picaflor-ui
+
+opens it at `http://127.0.0.1:8765/` (`python -m picaflor_ui` does the same; `--port 9000` for another port,
+`--no-browser` to start without opening a browser; Ctrl+C stops it). From a copy of the repository,
+`python gui/run_gui.py` starts it without an installation of the interface. Its own page is `gui/README.md`. The installed
+package holds the program and not the manual: the Manual button of an installed interface says where the manual is, and
+the interface started from a copy of the repository shows the pages built there.
 
 ## Quick start
 

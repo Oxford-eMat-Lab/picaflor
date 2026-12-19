@@ -16,7 +16,7 @@ was never released under that number and is part of this release.
 |---|---|---|
 | engine: distribution and import | `pyc3d` (`import pyc3d`) | `picaflor` (`import picaflor`, short `import picaflor as pf`) |
 | surface add-on | PyC3S, `import pyc3s` | picaflor-s, `import picaflor_s` (alias `pfs`); installed with `picaflor` |
-| interface | `pyc3d-gui`, `python -m pyc3d_gui` | `picaflor-ui`, `python -m picaflor_ui` |
+| interface | `pyc3d-gui`, `python -m pyc3d_gui` | the command `picaflor-ui`, `python -m picaflor_ui`; installed with `picaflor` |
 | keys of the engine in a PC3D device file | `PyC3D.Physics.…`, `PyC3D.Generation.…`, `PyC3D.Illumination.IncidentPower` | `picaflor.…`; files with the old keys are read as before |
 | group of the add-on in a PC3S device file | `PyC3S.…` | `picaflor_s.…`; files with the old group are read as before |
 | environment variables | `PYC3D_…`, `PYC3S_…` | `picaflor_…`, `picaflor_s_…` (the rest of each name unchanged) |
@@ -25,6 +25,9 @@ was never released under that number and is part of this release.
 
 `PC3D`, `PC3S`, `PC3DDevice`, `PC3SDevice`, `load_pc3d_file`, `save_pc3d_file` and the other names of Basore's programs
 and of their file formats are unchanged. There is no alias package: `import pyc3d` no longer works.
+
+The browser interface is part of the package: one installation of `picaflor` gives `picaflor`, `picaflor_s` and
+`picaflor_ui` with the command `picaflor-ui`, all at the package's version. `import picaflor` does not load the interface.
 
 ### Perovskite module (`picaflor.pvk`)
 - **New module for planar perovskite cells with mobile ions**, in one dimension: an electron transport layer, the
