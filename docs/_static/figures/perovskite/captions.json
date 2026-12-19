@@ -1,0 +1,90 @@
+{
+ "captions": {
+  "P": {
+   "Voc_fwd_mV_diff": -0.00154960783027569,
+   "Voc_reduced_mV_diff": 194.19924065932736,
+   "Voc_rev_mV_diff": -0.0002704851271850828,
+   "Voc_stab_mV_diff": -0.0021000030105966516
+  },
+  "T": {
+   "Voc_fwd_mV_diff": 0.004116236819173835,
+   "Voc_reduced_mV_diff": 38.24163489902976,
+   "Voc_rev_mV_diff": 0.051904735214547415,
+   "Voc_stab_mV_diff": -0.00038421845016678446
+  },
+  "density": {
+   "N0": [
+    1e+16,
+    3e+16,
+    1e+17,
+    3e+17,
+    1e+18,
+    3e+18,
+    1.6e+19
+   ],
+   "hysteresis_ct_rel": [
+    -0.0014578428219344148,
+    -0.0026199880680750167,
+    0.0034007141563812083,
+    0.02308169930910773,
+    0.0733983192883726,
+    0.04029949773376871,
+    0.002771867536977616
+   ],
+   "max_abs_dPmax_pct": 0.016144729855627205,
+   "max_abs_dVoc_scan_mV": 0.06823718255577482,
+   "max_abs_dVoc_stab_mV": 0.0068146734946150644
+  },
+  "pv": {
+   "C": {
+    "first_without": 1e-06,
+    "max_diff_mV_after_1e-4": 0.01933779719776041,
+    "outputs_with_storage": 27
+   },
+   "P": {
+    "first_without": 1e-06,
+    "max_diff_mV_after_1e-4": 0.005763892913179802,
+    "outputs_with_storage": 27
+   },
+   "T": {
+    "first_without": 1e-06,
+    "max_diff_mV_after_1e-4": 0.010855846116264445,
+    "outputs_with_storage": 27
+   }
+  },
+  "quickstart": {
+   "HI": 0.025939541312539754
+  },
+  "step": {
+   "storage_off_max_rel": 1.3875113879729322,
+   "storage_on_max_rel": 0.0050451860936673735
+  },
+  "tio2": {
+   "Pmax_stab_pct_diff": 0.007370435573683665,
+   "Vmpp": 1.049843067,
+   "Voc_fwd_mV_diff": 0.03350588128769871,
+   "Voc_rev_mV_diff": 0.023978676300773216,
+   "Voc_stab_mV_diff": 0.006608469512059401
+  }
+ },
+ "times_s": {
+  "C photovoltage, storage off": 2.42385990000912,
+  "C photovoltage, storage on": 8.825592300010612,
+  "C voltage step, storage off": 2.5076886999886483,
+  "C voltage step, storage on": 3.302141099993605,
+  "C: stabilised curve and two adaptive scans": 0.796371000004001,
+  "C_n1e16: stabilised curve and two adaptive scans": 0.7283677000086755,
+  "C_n1e17: stabilised curve and two adaptive scans": 0.5924087000021245,
+  "C_n1e18: stabilised curve and two adaptive scans": 0.6201869000215083,
+  "C_n3e16: stabilised curve and two adaptive scans": 0.7754752999753691,
+  "C_n3e17: stabilised curve and two adaptive scans": 0.6597772000241093,
+  "C_n3e18: stabilised curve and two adaptive scans": 0.7306536000105552,
+  "P photovoltage, storage off": 2.344504100008635,
+  "P photovoltage, storage on": 8.07920299997204,
+  "P: stabilised curve and two adaptive scans": 0.9819167999958154,
+  "T photovoltage, storage off": 2.456067300023278,
+  "T photovoltage, storage on": 3.7137210000073537,
+  "T: stabilised curve and two adaptive scans": 0.6460281999898143,
+  "quickstart standard figure": 1.3559420999954455
+ }
+}

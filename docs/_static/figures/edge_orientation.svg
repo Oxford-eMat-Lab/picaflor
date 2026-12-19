@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756.605059pt" height="305.28pt" viewBox="0 0 756.605059 305.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 305.28 
+L 756.605059 305.28 
+L 756.605059 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.958151 247.727081 
+L 275.748903 247.727081 
+L 275.748903 79.884016 
+L 51.958151 79.884016 
+z
+" clip-path="url(#pa0a27885c9)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 141.474452 247.727081 
+L 169.448296 247.727081 
+L 169.448296 79.884016 
+L 141.474452 79.884016 
+z
+" clip-path="url(#pa0a27885c9)" style="fill: #dcdcdc; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 51.958151 226.746698 
+L 275.748903 226.746698 
+" clip-path="url(#pa0a27885c9)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 51.958151 184.785932 
+L 275.748903 184.785932 
+" clip-path="url(#pa0a27885c9)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 51.958151 142.825165 
+L 275.748903 142.825165 
+" clip-path="url(#pa0a27885c9)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 51.958151 100.864399 
+L 275.748903 100.864399 
+" clip-path="url(#pa0a27885c9)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 51.958151 247.727081 
+L 275.748903 247.727081 
+" clip-path="url(#pa0a27885c9)" style="fill: none; stroke: #d62728; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 42.772403 270.106156 
+Q 175.046473 270.106156 306.202509 270.106156 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 301.402509 267.706156 
+L 306.202509 270.106156 
+L 301.402509 272.506156 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="312.1149" y="273.211625" transform="rotate(-0 312.1149 273.211625)">x</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 29.579075 256.917182 
+Q 29.579075 155.413124 29.579075 55.0271 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 27.179075 59.8271 
+L 29.579075 55.0271 
+L 31.979075 59.8271 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="29.579075" y="46.315403" transform="rotate(-0 29.579075 46.315403)">y</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(177.840449 155.356678)">strip across</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(177.840449 166.240467)">the fingers</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #d62728" x="163.853527" y="289.687847" transform="rotate(-0 163.853527 289.687847)">wall</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="7.2" y="15.936328" transform="rotate(-0 7.2 15.936328)">(a) edge along the fingers: parallel (exact)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_6">
+    <path d="M 469.666618 247.727081 
+L 693.457371 247.727081 
+L 693.457371 79.884016 
+L 469.666618 79.884016 
+z
+" clip-path="url(#p739fd8ddce)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 469.666618 156.812087 
+L 637.509682 156.812087 
+L 637.509682 128.838243 
+L 469.666618 128.838243 
+z
+" clip-path="url(#p739fd8ddce)" style="fill: #dcdcdc; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 469.666618 226.746698 
+L 693.457371 226.746698 
+" clip-path="url(#p739fd8ddce)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 469.666618 184.785932 
+L 693.457371 184.785932 
+" clip-path="url(#p739fd8ddce)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 469.666618 142.825165 
+L 693.457371 142.825165 
+" clip-path="url(#p739fd8ddce)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 469.666618 100.864399 
+L 693.457371 100.864399 
+" clip-path="url(#p739fd8ddce)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 469.666618 247.727081 
+L 469.666618 79.884016 
+" clip-path="url(#p739fd8ddce)" style="fill: none; stroke: #d62728; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 460.480871 270.106156 
+Q 592.75494 270.106156 723.910976 270.106156 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 719.110976 267.706156 
+L 723.910976 270.106156 
+L 719.110976 272.506156 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="729.823368" y="273.211625" transform="rotate(-0 729.823368 273.211625)">x</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 447.287543 256.917182 
+Q 447.287543 155.413124 447.287543 55.0271 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 444.887543 59.8271 
+L 447.287543 55.0271 
+L 449.687543 59.8271 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.287543" y="46.315403" transform="rotate(-0 447.287543 46.315403)">y</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(511.067056 97.279429)">strip along a finger:</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(507.456119 108.163414)">surfaces replaced by</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(510.510806 119.047398)">their area averages</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #d62728" x="461.274465" y="65.897094" transform="rotate(-0 461.274465 65.897094)">wall</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="424.908468" y="15.936328" transform="rotate(-0 424.908468 15.936328)">(b) edge across the fingers: perpendicular (approximate)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa0a27885c9">
+   <rect x="7.2" y="23.936328" width="324.496591" height="274.143672"/>
+  </clipPath>
+  <clipPath id="p739fd8ddce">
+   <rect x="424.908468" y="23.936328" width="324.496591" height="274.143672"/>
+  </clipPath>
+ </defs>
+</svg>

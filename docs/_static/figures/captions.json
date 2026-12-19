@@ -1,0 +1,70 @@
+{
+ "fig-defect-boxes": {
+  "nodes": "13",
+  "spacing": "0.05",
+  "x": "40",
+  "z": "60"
+ },
+ "fig-edge-strip-2d": {
+  "W": "1",
+  "cells0": "111",
+  "cells1": "112",
+  "cells2": "108",
+  "np": "4"
+ },
+ "fig-edge-strip-3d": {
+  "L": "0.25",
+  "W": "0.5",
+  "np": "2",
+  "nx": "54",
+  "ny": "11",
+  "nz": "8"
+ },
+ "fig-fullcell-lattice": {
+  "active": "96",
+  "edge": "7.297",
+  "n": "10",
+  "perimeter": "7.297",
+  "pitch": "0.2"
+ },
+ "fig-layout-two-views": {
+  "L": "0.25",
+  "W": "0.5",
+  "nx": "11",
+  "ny": "11",
+  "sx": "21",
+  "sy": "10"
+ },
+ "fig-picaflor_s-box": {
+  "gnx": "13",
+  "gnz": "21",
+  "pnx": "13",
+  "pny": "13"
+ },
+ "fig-three-discretisations": {
+  "cells": "27",
+  "contact": "0.02",
+  "harmonics": "20",
+  "nodes": "21"
+ },
+ "fig-unitcell-domain": {
+  "H": "180",
+  "L3": "0.25",
+  "W": "1",
+  "W3": "0.5",
+  "regions": "25"
+ },
+ "fig-unitcell-nodes": {
+  "finger": "0.03",
+  "harmonics": "20",
+  "node1": "0.1",
+  "nodes": "21",
+  "samples": "10",
+  "spacing": "0.05"
+ },
+ "fig-unitcell-to-row": {
+  "W": "1",
+  "finger": "0.06",
+  "pitch": "2"
+ }
+}

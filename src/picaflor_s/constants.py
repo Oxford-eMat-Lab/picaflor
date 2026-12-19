@@ -1,0 +1,17 @@
+"""Constants of PC3S v1.0.  [VBA: GlobalVariables]
+
+pi is VBA's 3.141592654 (not math.pi), as PC3S uses it everywhere."""
+PI = 3.141592654
+Q = 1.6021773e-19
+EPS0 = 8.85418782e-14
+HC = 1239.8424
+VT300 = 0.025851483
+T_OFFSET = 273.15
+PTYPE, NTYPE = 1, 2
+HOLES, ELECTRONS, PSI, COMBINED = 1, 2, 3, 4
+PLANAR, GROOVES, PYRAMIDS, INVERTED = 1, 2, 3, 4
+BIPOLAR, FLOATING, OPEN, FLATBAND, LATERAL = 1, 2, 3, 4, 5
+MODES = {"Bipolar": BIPOLAR, "Floating": FLOATING, "Open": OPEN, "FlatBand": FLATBAND, "Lateral": LATERAL}
+TEXTURES = {"Planar": PLANAR, "Grooves": GROOVES, "Pyramids": PYRAMIDS, "Inverted": INVERTED}
+N_MAX_RES = {1: 100, 2: 80, 3: 60}
+N_PSI_LOOPS, N_LOOPS = 20, 10

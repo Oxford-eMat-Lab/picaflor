@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="225.072pt" viewBox="0 0 684 225.072" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 225.072 
+L 684 225.072 
+L 684 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 99.031385 
+L 190.8 99.031385 
+L 190.8 39.611077 
+L 18 39.611077 
+z
+" clip-path="url(#p0423c9585c)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18 207.068308 
+L 190.8 207.068308 
+L 190.8 147.648 
+L 18 147.648 
+z
+" clip-path="url(#p0423c9585c)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 255.6 99.031385 
+L 417.6 99.031385 
+L 417.6 39.611077 
+L 255.6 39.611077 
+z
+" clip-path="url(#p0423c9585c)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 255.6 207.068308 
+L 417.6 207.068308 
+L 417.6 147.648 
+L 255.6 147.648 
+z
+" clip-path="url(#p0423c9585c)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 482.4 153.049846 
+L 666 153.049846 
+L 666 93.629538 
+L 482.4 93.629538 
+z
+" clip-path="url(#p0423c9585c)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 192.797314 69.321231 
+Q 223.200116 69.321231 252.261277 69.321231 
+" clip-path="url(#p0423c9585c)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 246.661277 66.521231 
+L 252.261277 69.321231 
+L 246.661277 72.121231 
+z
+" clip-path="url(#p0423c9585c)" style="stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 192.797314 177.358154 
+Q 223.200116 177.358154 252.261277 177.358154 
+" clip-path="url(#p0423c9585c)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 246.661277 174.558154 
+L 252.261277 177.358154 
+L 246.661277 180.158154 
+z
+" clip-path="url(#p0423c9585c)" style="stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 419.296729 70.382049 
+Q 449.999105 89.577594 479.563881 108.061896 
+" clip-path="url(#p0423c9585c)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 476.299908 102.719005 
+L 479.563881 108.061896 
+L 473.331184 107.46734 
+z
+" clip-path="url(#p0423c9585c)" style="stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 419.296729 176.297336 
+Q 449.999105 157.101791 479.563881 138.617488 
+" clip-path="url(#p0423c9585c)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 473.331184 139.212045 
+L 479.563881 138.617488 
+L 476.299908 143.960379 
+z
+" clip-path="url(#p0423c9585c)" style="stroke: #000000; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(69.250703 66.181719)">unit-cell solver</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(51.214141 78.153887)">(Fourier, one unit cell)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(80.248125 174.218535)">edge strip</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(54.582891 186.190918)">(finite volumes, wall)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(304.195547 66.181719)">unit-cell table</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(304.105313 78.153887)">J(V, s), A/cm²</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(310.912422 174.218535)">edge table</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(291.868672 186.190918)">I_e(V, s), A per cm</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(536.300703 120.200288)">full-cell network</text>
+    <text style="font-size: 11px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(520.39625 132.172456)">PCHIP in V, linear in s</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="255.6" y="26.106462" transform="rotate(-0 255.6 26.106462)">the contact, the sheet and the shading of one pitch are inside the table</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(482.4 171.876016)">the geometry adds lines, busbars,</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(482.4 182.76)">pads, sheets, the outline</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0423c9585c">
+   <rect x="7.2" y="7.2" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

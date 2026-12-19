@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "picaflor"
+version = "3.0.0"
+description = "Fast solar cell device simulation in Python: silicon in 1D, 2D and 3D by quasi-neutral Fourier series, perovskite cells with mobile ions, tandems. It began as a port of PC3D and PC3S (P. A. Basore), which it still reproduces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+authors = [{name = "Sebastian Bonilla"}]
+dependencies = ["numpy>=1.23", "scipy>=1.12", "numba>=0.60"]
+keywords = ["solar cell", "photovoltaics", "device simulation", "PC3D", "PC3S", "silicon", "Quokka3", "luminescence"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/Oxford-eMat-Lab/picaflor"
+
+[project.optional-dependencies]
+examples = ["jupyterlab", "matplotlib", "pandas"]
+quokka3 = ["h5py"]
+dev = ["pytest"]
+docs = ["sphinx>=7.2", "sphinx-rtd-theme>=3.0", "myst-nb>=1.1", "sphinx-copybutton>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"picaflor._vendor" = ["VENDORED.md"]
+"picaflor._vendor.pyfive" = ["LICENSE.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

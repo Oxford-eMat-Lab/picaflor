@@ -1,0 +1,41 @@
+# development history, reference data, original workbooks and papers (kept locally, not published)
+archive/
+
+# test suites and their runner: development material, not needed to run picaflor or picaflor-s (kept locally, not published)
+tests/
+tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+seb_sim_files/
+/AGENTS.md
+/CLAUDE.md
+# notes and handover for Claude sessions (internal; kept local, not published)
+/PROJECT_CONTEXT.md
+/PyC3D_CLAUDE.md
+
+# Jupyter and editors
+.ipynb_checkpoints/
+.vscode/
+
+# files written by the example notebooks
+examples/output/
+
+# Office lock files
+~$*
+
+# development folders merged into src/ and tests/ (Phase E in v1.0; picaflor-s in Oct 2026); their history is in archive/
+extensions/
+
+# documentation build output; notebooks copied into docs/tutorials at build time
+docs/_build/
+docs/_build_before_logo/
+docs/tutorials/*.ipynb
+
+# local interface, kept offline until tested
+/gui/
