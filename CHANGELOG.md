@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0 (unreleased)
+## 3.0.0 — 19 December 2026
 
 Edge cell with the modern physics, 3D edge strip, edge zone, removed cuts, engine robustness, and the perovskite
 module `picaflor.pvk`. Every new model is opt-in. `Numerics.legacy()` is unchanged; the default `Numerics()` changes only as described under Engine robustness

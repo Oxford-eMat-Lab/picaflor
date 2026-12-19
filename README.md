@@ -132,7 +132,11 @@ written for Sphinx and set up for Read the Docs (`.readthedocs.yaml`). To build 
 
 ## Installation
 
-picaflor needs Python 3.10 or later, NumPy and SciPy. To install it directly from GitHub:
+picaflor needs Python 3.10 or later, NumPy and SciPy. To install the released version from PyPI:
+
+    python -m pip install picaflor
+
+To install the current state of the repository from GitHub instead:
 
     python -m pip install "git+https://github.com/Oxford-eMat-Lab/picaflor.git"
 

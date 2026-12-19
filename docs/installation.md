@@ -12,15 +12,21 @@
 
 picaflor is pure Python, so it runs on Windows, macOS and Linux.
 
-## Installing from GitHub
+## Installing from PyPI
 
-To use picaflor without the example notebooks, install it straight from its repository:
+To use picaflor without the example notebooks, install the released version:
+
+```bash
+python -m pip install picaflor
+```
+
+The current state of the repository installs from GitHub:
 
 ```bash
 python -m pip install "git+https://github.com/Oxford-eMat-Lab/picaflor.git"
 ```
 
-This installs `picaflor`, `picaflor_s` and the browser interface `picaflor_ui` (command `picaflor-ui`, see
+Either installs `picaflor`, `picaflor_s` and the browser interface `picaflor_ui` (command `picaflor-ui`, see
 [The interface](#the-interface)) with NumPy, SciPy and numba (numba compiles the system of the perovskite module
 `picaflor.pvk`; without it that module falls back to a slower assembly with a warning). Run the same command with
 `--upgrade` to update.
