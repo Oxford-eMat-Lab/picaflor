@@ -18,6 +18,7 @@ seb_sim_files/
 # notes and handover for Claude sessions (internal; kept local, not published)
 /PROJECT_CONTEXT.md
 /PyC3D_CLAUDE.md
+/Claude outputs/
 
 # Jupyter and editors
 .ipynb_checkpoints/
@@ -39,3 +40,4 @@ docs/tutorials/*.ipynb
 
 # local interface, kept offline until tested
 /gui/
+
