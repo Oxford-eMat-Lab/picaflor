@@ -27,7 +27,7 @@ opt-in; the default is PC3S's own narrowing.
 Version 2.3: Klaassen's unified mobility (picaflor_s.klaassen, ``PC3SDevice.mobility = "Klaassen"``), opt-in; the default
 is PC3S's PC1D mobility.
 """
-__version__ = "3.0.0"
+__version__ = "3.0.1"
 
 from .device import PC3SDevice, SolveResult  # noqa: F401
 from .solver import PC3S  # noqa: F401

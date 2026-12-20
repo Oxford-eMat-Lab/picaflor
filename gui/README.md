@@ -1,4 +1,4 @@
-# picaflor (version 3.0.0)
+# picaflor (version 3.0.1)
 
 A browser program for picaflor. The physics runs in Python on this computer; the page sends the inputs and draws the
 results. Nothing leaves the computer.
@@ -97,6 +97,13 @@ The equations of the engine pages are drawn by a script that is loaded from the 
   highest generation of the lifetime card is 10²⁰ cm⁻³ s⁻¹: at 10²¹ the open-circuit solve did not converge on the TOPCon
   and IBC 3D examples and took 80 s and 171 s before it was abandoned, against 1.4 to 3.3 s at 10²⁰. A generation that does
   not converge is left out with a warning. Results of the other tabs are unchanged.
+- Version 3.0.1 (Gate G61): the package carries both built manuals. The Manual button of an installed
+  interface shows the interface's guide and the engine manual at once and without a network: the engine manual without the
+  pages' source text and the pages of highlighted code, the formulas drawn by a copy of MathJax 4 inside the package.
+  `python gui\tools\build_manual_bundle.py` builds the two (`gui/manual/_bundle`) before the package is built; a package
+  built without them says so under the Manual button. The three full-size logo masters are no longer in the package. The key of a
+  stored run carries the version, so the same inputs are computed again under 3.0.1; runs stored by 3.0.0 are listed and
+  open as before.
 - Version 3.0.0 (Gate G60): the interface is part of the package `picaflor`, with the package's version; its own numbering
   ended at 0.49. One installation gives the engine, the add-on and the interface with the command `picaflor-ui`; there is no
   separate package of the interface. The package holds the presets and no manual: the Manual button of an installed

@@ -165,9 +165,11 @@ charts and tables. The physics runs in Python on this computer, and nothing leav
 
 opens it at `http://127.0.0.1:8765/` (`python -m picaflor_ui` does the same; `--port 9000` for another port,
 `--no-browser` to start without opening a browser; Ctrl+C stops it). From a copy of the repository,
-`python gui/run_gui.py` starts it without an installation of the interface. Its own page is `gui/README.md`. The installed
-package holds the program and not the manual: the Manual button of an installed interface says where the manual is, and
-the interface started from a copy of the repository shows the pages built there.
+`python gui/run_gui.py` starts it without an installation of the interface. Its own page is `gui/README.md`. The package of a
+release carries both built manuals (this one and the interface's guide), which the Manual button of an installed interface
+shows at once and without a network; their formulas are drawn by a copy of MathJax inside the package (MathJax 4 and its
+font, Apache License 2.0, unchanged; the licence file lies beside it). The interface started from a copy of the repository
+shows the pages built there.
 
 ## Quick start
 

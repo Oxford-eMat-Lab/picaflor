@@ -29,6 +29,6 @@ transport-layer selective contacts (picaflor.contacts), vertical skin resistance
 (picaflor.transient).
 See README.md for usage, CHANGELOG.md for the release history and the manual (docs/) for the physics.
 """
-__version__ = "3.0.0"
+__version__ = "3.0.1"
 
 from . import data, materials, state, units  # noqa: F401

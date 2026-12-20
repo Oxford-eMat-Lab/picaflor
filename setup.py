@@ -8,12 +8,21 @@ outside the package folder. The build step below copies them into the built pack
 installed program looks for them; an editable install reads them where they are, and nothing is written into the source
 tree.
 
+The two built manuals (Gate G61) go the same way: ``python gui/tools/build_manual_bundle.py`` writes them to
+``gui/manual/_bundle``, and the build step copies that folder into ``picaflor_ui/_data`` (``manual``, ``engine_docs``,
+``manual_bundle.json``), so that an installed interface shows the manual at once and without a network. A build with no
+bundle on disk (a clone of the repository: the built manuals are not committed) says so in one sentence and gives a
+package without the manual. A bundle built for another version stops the build.
+
 The long description of the distribution (the page on PyPI) is ``README.md`` with the address of the logo made
 absolute: the README gives it relative to the repository, which PyPI cannot follow.
 """
 import glob
+import json
 import os
+import re
 import shutil
+import sys
 
 from setuptools import find_packages, setup
 from setuptools.command.build_py import build_py
@@ -36,6 +45,40 @@ class build_py_with_ui_data(build_py):
             os.makedirs(dest, exist_ok=True)
             for f in files:
                 shutil.copy2(f, dest)
+        self.copy_manual_bundle(os.path.join(self.build_lib, "picaflor_ui", "_data"))
+
+    def copy_manual_bundle(self, data):
+        targets = {"manual": os.path.join(data, "manual"), "engine_docs": os.path.join(data, "engine_docs")}
+        info_to = os.path.join(data, "manual_bundle.json")
+        for old in list(targets.values()) + [info_to]:       # nothing of an earlier build stays
+            if os.path.isdir(old):
+                shutil.rmtree(old)
+            elif os.path.isfile(old):
+                os.remove(old)
+        info = os.path.join(BUNDLE, "bundle.json")
+        if not os.path.isfile(info):
+            print("picaflor: built without the manual (no gui/manual/_bundle here; run "
+                  "'python gui/tools/build_manual_bundle.py' first to have it in the package).", file=sys.stderr)
+            return
+        with open(info, encoding="utf-8") as fh:
+            bundle_version = json.load(fh).get("version")
+        if bundle_version != package_version():
+            raise ValueError("gui/manual/_bundle holds the manual of picaflor %s, and this is picaflor %s: build the bundle "
+                             "again (python gui/tools/build_manual_bundle.py)" % (bundle_version, package_version()))
+        for name, dest in targets.items():
+            src = os.path.join(BUNDLE, name)
+            if not os.path.isfile(os.path.join(src, "index.html")):
+                raise FileNotFoundError("gui/manual/_bundle/%s has no index.html: build the bundle again" % name)
+            shutil.copytree(src, dest)
+        shutil.copy2(info, info_to)
+
+
+BUNDLE = os.path.join(HERE, "gui", "manual", "_bundle")
+
+
+def package_version():
+    with open(os.path.join(HERE, "pyproject.toml"), encoding="utf-8") as fh:
+        return re.search(r'^version\s*=\s*"([^"]+)"', fh.read(), re.M).group(1)
 
 
 #: the README's logo, relative to the repository, and its address for a page outside the repository

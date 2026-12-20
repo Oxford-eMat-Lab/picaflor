@@ -47,4 +47,5 @@ docs/tutorials/*.ipynb
 !/gui/manual/
 /gui/manual/*
 !/gui/manual/parts.json
+!/gui/manual/mathjax/
 

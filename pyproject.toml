@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "picaflor"
-version = "3.0.0"
+version = "3.0.1"
 description = "Fast solar cell device simulation in Python: silicon in 1D, 2D and 3D by quasi-neutral Fourier series, perovskite cells with mobile ions, tandems. It began as a port of PC3D and PC3S (P. A. Basore), which it still reproduces"
 dynamic = ["readme"]    # README.md with the logo's address made absolute: setup.py
 requires-python = ">=3.10"
@@ -40,6 +40,10 @@ include-package-data = false
 "picaflor._vendor" = ["VENDORED.md"]
 "picaflor._vendor.pyfive" = ["LICENSE.txt"]
 "picaflor_ui" = ["static/*", "static/**/*", "cost_model.json"]
+
+# the three full-size logo masters: no page of the installed program shows them (they stay in the repository)
+[tool.setuptools.exclude-package-data]
+"picaflor_ui" = ["static/logo/picaflor_logo_transparent.png", "static/logo/picaflor_logo_white.png", "static/logo/picaflor_mark.png"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

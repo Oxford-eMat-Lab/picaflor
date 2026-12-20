@@ -82,9 +82,10 @@ opens it at `http://127.0.0.1:8765/`. `python -m picaflor_ui` does the same; `--
 
 An installed interface keeps its runs and uploaded device files in a folder of the user (`%LOCALAPPDATA%\picaflor interface`
 on Windows, `~/.picaflor_ui` elsewhere, or the folder named by the environment variable `picaflor_ui_HOME`); started from
-the source folder it keeps them in `gui/runs` and `gui/uploads`. The installed package holds no manual: the interface's
-Manual button then says where the manual is, and the interface started from the source folder shows the pages built
-there.
+the source folder it keeps them in `gui/runs` and `gui/uploads`. The installed package of a release carries this manual and the
+interface's guide as built pages: the interface's Manual button shows them at once, without a network, formulas included.
+They are the pages of the web manual without the pages' source text and without the pages of highlighted code. The
+interface started from the source folder shows the pages built there.
 
 :::{tip}
 Always write `python -m pip` rather than `pip`. It makes sure the package goes into the Python you are going to use,

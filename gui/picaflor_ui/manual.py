@@ -243,6 +243,10 @@ def toc_order(docs_dir, stems):
 
 def part_listing(docs_dir=None, parts=None):
     """{part id: [(section, [(stem, title)])]} for the part pages; the order of the engine's own menu."""
+    if docs_dir is None and not os.path.isdir(engine_sources()):
+        info = bundle_info()                                 # an installed program: no sources; the listing made with the bundle
+        if info and "parts" in info:
+            return {k: [(sec, [tuple(p) for p in pages]) for sec, pages in v] for k, v in info["parts"].items()}
     docs_dir = docs_dir or engine_sources()
     parts = parts or load_parts()
     stems = source_stems(docs_dir)
@@ -293,10 +297,22 @@ def inject_bar(body: bytes, current, parts=None) -> bytes:
     return out
 
 
-# -- an installed program: the manual is not in the package -----------------------------------------------------------
+# -- an installed program ----------------------------------------------------------------------------------------------
+def bundle_info():
+    """What the package's own copy of the manuals is (``_data/manual_bundle.json``, written by
+    ``gui/tools/build_manual_bundle.py``: version, parts, what was left out), or None when the package has none."""
+    try:
+        with open(os.path.join(DATA, "manual_bundle.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
 def installed():
     """True for an installed program: no repository beside the package (neither ``docs`` nor ``gui/manual``) and no
-    folder given by the environment. The wheel of picaflor carries no manual."""
+    folder given by the environment. Since Gate G61 the package carries both built manuals (``_data/manual``,
+    ``_data/engine_docs``), which ``manual_root`` and ``engine_root`` then give; only a package built without them
+    (from a clone of the repository, where the built manuals are not kept) shows ``installed_page``."""
     if os.environ.get("picaflor_MANUAL_ROOT") or os.environ.get("picaflor_ENGINE_DOCS"):
         return False
     return not os.path.isdir(os.path.join(REPO, "docs")) and not os.path.isdir(os.path.join(GUI, "manual"))
@@ -316,18 +332,20 @@ def repository_url():
 
 
 def installed_page():
-    """The page an installed program shows in place of the manual: where the manual is. No link into ``/manual/``."""
+    """The page of an installed program whose package was built without the manual: that it was, and where the manual
+    is. No link into ``/manual/``."""
     url = repository_url()
     repo = (f'the picaflor repository, <a href="{html.escape(url)}" rel="noopener">{html.escape(url)}</a>' if url
             else "the picaflor repository")
-    title = "The manual is not part of the installed program"
+    title = "This copy of picaflor was built without the manual"
     body = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/logo/favicon.ico">'
             f'<style>body{{font-family:Arial,sans-serif;margin:0;padding:24px 0 0;color:#222}}main{{max-width:46em;margin:0 auto;padding:0 1.2em}}'
             f'pre{{background:#f3f3f3;padding:.8em 1em;overflow-x:auto}}</style></head><body><main>'
             f'<p><a href="/">&larr;&nbsp;picaflor</a></p>'
             f'<h1>{title}</h1>'
-            f'<p>picaflor was installed as a package, which holds the program and not its manual. The manual (user guide, physics '
+            f'<p>The package of a picaflor release carries its manual, and this button then shows it (<code>python -m pip install '
+            f'picaflor</code>). This copy was built from the sources without the built manual. The manual (user guide, physics '
             f'guide, tutorials and reference) is the folder <code>docs/</code> of {repo}.</p>'
             f'<p>The numbered limitations that warnings and messages name are on the pages <code>docs/limits.md</code> (L1, L2, &hellip;), '
             f'<code>docs/picaflor_s/limits.md</code> (LS1, &hellip;) and <code>docs/perovskite/limits.md</code> (LP1, &hellip;).</p>'

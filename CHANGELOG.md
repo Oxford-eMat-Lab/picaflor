@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1 — 20 December 2026
+
+The package carries both built manuals: the Manual button of an installed interface shows the interface's guide and this manual at once and without a network (the engine manual without the pages' source text and the pages of highlighted code; the formulas drawn by a copy of MathJax 4.1.3 inside the package, Apache License 2.0). The three full-size logo masters are no longer in the wheel.
+
 ## 3.0.0 — 19 December 2026
 
 Edge cell with the modern physics, 3D edge strip, edge zone, removed cuts, engine robustness, and the perovskite

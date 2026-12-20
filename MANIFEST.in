@@ -3,6 +3,7 @@ include LICENSE README.md CHANGELOG.md pyproject.toml setup.py
 include gui/README.md
 include gui/presets/*.txt
 include gui/manual/parts.json
+recursive-include gui/manual/_bundle *
 recursive-include gui/picaflor_ui/static *
 include gui/picaflor_ui/cost_model.json
 prune tests
