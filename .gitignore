@@ -49,3 +49,5 @@ docs/tutorials/*.ipynb
 !/gui/manual/parts.json
 !/gui/manual/mathjax/
 
+# tutorial videos for internal use, not published
+/help vids/
